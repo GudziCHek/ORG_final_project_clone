@@ -11,38 +11,110 @@ import (
 )
 
 type Handler struct {
-	Bot      *tgbotapi.BotAPI
-	DB       *sql.DB
-	PhotoDir string
+	Bot          *tgbotapi.BotAPI
+	DB           *sql.DB
+	PhotoDir     string
+	DetailsPhoto []string 
 
-	mu       sync.Mutex
-	current  map[int64]int64 // chatID -> NumInWay текущего объекта
+	mu      sync.Mutex
+	current map[int64]int64
 }
 
-func NewHandler(bot *tgbotapi.BotAPI, db *sql.DB, photoDir string) *Handler {
+func NewHandler(bot *tgbotapi.BotAPI, db *sql.DB, photoDir string, detailsPhoto []string) *Handler {
 	return &Handler{
-		Bot:      bot,
-		DB:       db,
-		PhotoDir: photoDir,
-		current:  make(map[int64]int64),
+		Bot:          bot,
+		DB:           db,
+		PhotoDir:     photoDir,
+		DetailsPhoto: detailsPhoto,
+		current:      make(map[int64]int64),
 	}
 }
+
+// --- Текстовые команды (пока только /start для отладки) ---
 
 func (h *Handler) Handle(update tgbotapi.Update) {
-	if update.Message == nil {
-		return
-	}
 	msg := update.Message
-	if !msg.IsCommand() {
+	if msg == nil || !msg.IsCommand() {
 		return
 	}
 	switch msg.Command() {
 	case "start":
-		h.onStart(msg)
-	case "details":
-		h.onDetails(msg)
-	case "next":
-		h.onNext(msg)
+		h.sendStartMenu(msg.Chat.ID)
+	}
+}
+
+// --- Callback-и от inline-кнопок ---
+
+func (h *Handler) HandleCallback(cb *tgbotapi.CallbackQuery) {
+	// Обязательно отвечаем, иначе у пользователя "крутилка"
+	if _, err := h.Bot.Request(tgbotapi.NewCallback(cb.ID, "")); err != nil {
+		log.Println("callback ack:", err)
+	}
+
+	chatID := cb.Message.Chat.ID
+	switch cb.Data {
+	case "menu:start":
+		h.sendStartMenu(chatID)
+	case "details:show":
+		h.sendDetails(chatID)
+	}
+}
+
+// --- Меню ---
+
+func (h *Handler) sendStartMenu(chatID int64) {
+	keyboard := tgbotapi.NewInlineKeyboardMarkup(
+		tgbotapi.NewInlineKeyboardRow(
+			tgbotapi.NewInlineKeyboardButtonData("Подробнее", "details:show"),
+		),
+	)
+	msg := tgbotapi.NewMessage(chatID, startText)
+	msg.ParseMode = "HTML"
+	msg.ReplyMarkup = keyboard
+	if _, err := h.Bot.Send(msg); err != nil {
+		log.Println("sendStartMenu:", err)
+	}
+	// 2. Фото
+	photoPath := filepath.Join(h.PhotoDir, "images", "map_nn.jpg")
+	photo := tgbotapi.NewPhoto(chatID, tgbotapi.FilePath(photoPath))
+	if _, err := h.Bot.Send(photo); err != nil {
+		log.Println("sendStartMenu photo:", err)
+	}
+}
+
+// --- Подробнее ---
+
+func (h *Handler) sendDetails(chatID int64) {
+	// 1. Текст (большой, с HTML-разметкой)
+	msg := tgbotapi.NewMessage(chatID, detailsText)
+	msg.ParseMode = "HTML"
+	if _, err := h.Bot.Send(msg); err != nil {
+		log.Println("send details text:", err)
+	}
+
+	// 2. Два фото
+	detailsPhotos := []string{
+		"images/nn_in_plan_1.jpg",
+		"images/nn_in_plan_2.jpg",
+	}
+	for _, rel := range detailsPhotos {
+		fullPath := filepath.Join(h.PhotoDir, rel)
+		photo := tgbotapi.NewPhoto(chatID, tgbotapi.FilePath(fullPath))
+		if _, err := h.Bot.Send(photo); err != nil {
+			log.Printf("send details photo %s: %v", fullPath, err)
+		}
+	}
+
+	// 3. Кнопка возврата
+	back := tgbotapi.NewInlineKeyboardMarkup(
+		tgbotapi.NewInlineKeyboardRow(
+			tgbotapi.NewInlineKeyboardButtonData("◀ Вернуться к началу путешествия", "menu:start"),
+		),
+	)
+	backMsg := tgbotapi.NewMessage(chatID, "Выберите действие:")
+	backMsg.ReplyMarkup = back
+	if _, err := h.Bot.Send(backMsg); err != nil {
+		log.Println("send details back:", err)
 	}
 }
 

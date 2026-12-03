@@ -19,7 +19,12 @@ func Run(token string, h *Handler) error {
 	updates := bot.GetUpdatesChan(u)
 
 	for update := range updates {
-		go h.Handle(update)
+		switch {
+		case update.CallbackQuery != nil:
+			go h.HandleCallback(update.CallbackQuery)
+		case update.Message != nil:
+			go h.Handle(update)
+		}
 	}
 	return nil
 }
