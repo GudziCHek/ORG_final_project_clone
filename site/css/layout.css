@@ -1,0 +1,27 @@
+/* Контейнер */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Секции */
+section {
+  padding: 90px 0;
+}
+
+/* Шапка / основное / подвал */
+#site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+}
+
+#site-main {
+}
+
+#site-footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+}

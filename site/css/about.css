@@ -1,0 +1,39 @@
+/* ===== БЛОК 2: ДОВОЕННЫЙ ГОРЬКИЙ ===== */
+
+.about-gorky {
+  background-color: #0d0d0d; /* Темный фон, как у сайта */
+  padding: 100px 0;
+}
+
+.about-gorky__container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Заголовок блока */
+.about-gorky__title {
+  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
+  font-size: clamp(24px, 3vw, 36px);
+  color: #c9a227; /* Золотистый акцент, как в нашем базовом стиле */
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+/* Текст */
+.about-gorky__text p {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: #e8e2d5; /* Светлый текст */
+  line-height: 1.8;
+  margin-bottom: 25px;
+  text-align: justify; /* Выравнивание по ширине для аккуратного вида */
+}
+
+/* Выделение жирным */
+.about-gorky__text strong {
+  color: #ffffff;
+  font-weight: bold;
+}

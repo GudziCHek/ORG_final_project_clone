@@ -1,0 +1,26 @@
+/* Сброс */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* Палитра и типографика */
+:root {
+  --bg: #0d0d0d;
+  --bg-soft: #161616;
+  --text: #e8e2d5;
+  --text-muted: #a8a196;
+  --accent: #c9a227;
+  --border: #2a2a2a;
+  --font-main: 'Georgia', 'Times New Roman', serif;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.2; font-weight: normal; }

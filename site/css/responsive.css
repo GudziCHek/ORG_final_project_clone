@@ -1,0 +1,4 @@
+@media (max-width: 768px) {
+  section { padding: 60px 0; }
+  #site-main { padding-top: 60px; }
+}
