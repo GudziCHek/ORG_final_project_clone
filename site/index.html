@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
 
@@ -45,30 +46,61 @@
     </div>
   </section>
 
-  <!-- БЛОК 2: ДОВОЕННЫЙ ГОРЬКИЙ -->
+    <!-- БЛОК 2: ДОВОЕННЫЙ ГОРЬКИЙ (СЛАЙДЕР) -->
   <section class="about-gorky">
     <div class="about-gorky__container">
+      
       <h2 class="about-gorky__title">Горький накануне войны</h2>
       
-      <div class="about-gorky__text">
-        <p>
-          К началу 1940-х годов Нижний Новгород (с 1932 года — Горький) представлял собой 
-          один из крупнейших промышленных центров Советского Союза. Город выполнял 
-          стратегические задачи по индустриализации страны, являясь флагманом 
-          машиностроения, судостроения и автомобилестроения.
-        </p>
-        <p>
-          Главным достоянием города был <strong>Горьковский автомобильный завод (ГАЗ)</strong>, 
-          а также судостроительный завод <strong>«Красное Сормово»</strong> и авиационный завод 
-          <strong>№21</strong>. В 1930-е годы здесь массово производились грузовики, 
-          речные суда и самолеты, а квалификация местных рабочих и инженеров считалась одной 
-          из лучших в стране.
-        </p>
-        <p>
-          Мирная жизнь города, наращивающего промышленную мощь, была прервана 22 июня 1941 года. 
-          Вся инфраструктура, которая до войны обеспечивала развитие страны, в считанные месяцы 
-          должна была быть перестроена для нужд фронта.
-        </p>
+      <!-- Контейнер слайдера -->
+      <div class="slider">
+        
+        <div class="slide active">
+          <div class="slide__text">
+            К началу 1940-х годов Нижний Новгород (с 1932 года — Горький) представлял собой один из крупнейших промышленных центров Советского Союза. Город выполнял стратегические задачи по индустриализации страны, являясь флагманом машиностроения, судостроения и автомобилестроения.
+          </div>
+          
+          <!-- Блок с тремя картинками -->
+          <div class="slide__gallery">
+            <div class="slide__image" style="background-image: url('img/slider/slide1/gorky_in_30.png');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide1/okskiy_most.png');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide1/type_on_strelka.png');"></div>
+          </div>
+        </div>
+
+         <!-- Слайд 2 -->
+        <div class="slide">
+          <div class="slide__text">
+            Главным достоянием города был <strong>Горьковский автомобильный завод (ГАЗ)</strong>, а также судостроительный завод <strong>«Красное Сормово»</strong> и авиационный завод <strong>№21</strong>. В 1930-е годы здесь массово производились грузовики, речные суда и самолеты, а квалификация местных рабочих и инженеров считалась одной из лучших в стране.
+          </div>
+          
+          <!-- Блок с тремя картинками -->
+          <div class="slide__gallery">
+            <div class="slide__image" style="background-image: url('img/slider/slide2/zavod_gaz.png');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide2/red_sormovo.png');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide2/sokol.png');"></div>
+          </div>
+        </div>
+
+        <!-- Слайд 3 -->
+        <div class="slide">
+          <div class="slide__text">
+            Мирная жизнь города, наращивающего промышленную мощь, была прервана 22 июня 1941 года. Вся инфраструктура, которая до войны обеспечивала развитие страны, в считанные месяцы должна была быть перестроена для нужд фронта.
+          </div>
+          <div class="slide__image"></div>
+        </div>
+
+        <!-- Кнопки навигации -->
+        <div class="slider__controls">
+          <button class="slider__btn prev">&#8592;</button>
+          <div class="slider__dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <button class="slider__btn next">&#8594;</button>
+        </div>
+
       </div>
     </div>
   </section>
@@ -80,5 +112,10 @@
   </footer>
 
   <script src="js/main.js"></script>
+    <!-- Модальное окно для просмотра картинок -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox__close">&times;</span>
+    <img src="" alt="Увеличенное изображение" class="lightbox__img" id="lightbox-img">
+  </div>
 </body>
 </html>
