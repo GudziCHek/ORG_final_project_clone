@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Нижний Новгород в годы Великой Отечественной войны</title>
 
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/barbarossa.css">
+  <link rel="stylesheet" href="css/map.css">
 </head>
 <body>
 
@@ -46,48 +50,63 @@
     </div>
   </section>
 
-    <!-- БЛОК 2: ДОВОЕННЫЙ ГОРЬКИЙ (СЛАЙДЕР) -->
+   <!-- БЛОК 2: ДОВОЕННЫЙ ГОРЬКИЙ (СЛАЙДЕР) -->
   <section class="about-gorky">
     <div class="about-gorky__container">
       
       <h2 class="about-gorky__title">Горький накануне войны</h2>
       
-      <!-- Контейнер слайдера -->
       <div class="slider">
         
+        <!-- Слайд 1 -->
         <div class="slide active">
           <div class="slide__text">
-            К началу 1940-х годов Нижний Новгород (с 1932 года — Горький) представлял собой один из крупнейших промышленных центров Советского Союза. Город выполнял стратегические задачи по индустриализации страны, являясь флагманом машиностроения, судостроения и автомобилестроения.
+            К началу 1940-х годов Нижний Новгород (с 1932 года — Горький) представлял собой один из крупнейших промышленных центров Советского Союза. Город выполнял стратегические задачи по индустриализации страны, являясь флагманом машиностроения, судостроения и автомобилестроения. <br><br> Здесь пересекались крупнейшие водные артерии — Волга и Ока, что делало город важнейшим транспортным узлом. В предвоенные годы Горький динамично развивался, застраивался новыми жилыми массивами и готовил квалифицированные кадры для всей страны.
           </div>
           
-          <!-- Блок с тремя картинками -->
-          <div class="slide__gallery">
+          <div class="slide__gallery gallery-top">
             <div class="slide__image" style="background-image: url('img/slider/slide1/gorky_in_30.png');"></div>
             <div class="slide__image" style="background-image: url('img/slider/slide1/okskiy_most.png');"></div>
+          </div>
+          <div class="slide__gallery gallery-bottom">
             <div class="slide__image" style="background-image: url('img/slider/slide1/type_on_strelka.png');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide1/pl_Cheluskina.jpg');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide1/dk_sormovo.jpg');"></div>
           </div>
         </div>
 
-         <!-- Слайд 2 -->
+        <!-- Слайд 2 -->
         <div class="slide">
           <div class="slide__text">
-            Главным достоянием города был <strong>Горьковский автомобильный завод (ГАЗ)</strong>, а также судостроительный завод <strong>«Красное Сормово»</strong> и авиационный завод <strong>№21</strong>. В 1930-е годы здесь массово производились грузовики, речные суда и самолеты, а квалификация местных рабочих и инженеров считалась одной из лучших в стране.
+            Главным достоянием города был <strong>Горьковский автомобильный завод (ГАЗ)</strong>, а также судостроительный завод <strong>«Красное Сормово»</strong> и авиационный завод <strong>№21</strong>. В 1930-е годы здесь массово производились грузовики, речные суда и самолеты. <br><br> Квалификация местных рабочих и инженеров считалась одной из лучших в стране. Город-труженик наращивал темпы производства, создавая ту материально-техническую базу, которая вскоре станет основой для обороны.
           </div>
           
-          <!-- Блок с тремя картинками -->
-          <div class="slide__gallery">
+          <div class="slide__gallery gallery-top">
             <div class="slide__image" style="background-image: url('img/slider/slide2/zavod_gaz.png');"></div>
             <div class="slide__image" style="background-image: url('img/slider/slide2/red_sormovo.png');"></div>
+          </div>
+          <div class="slide__gallery gallery-bottom">
             <div class="slide__image" style="background-image: url('img/slider/slide2/sokol.png');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide2/auto_in_zavod.jpg');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide2/first_auto.jpg');"></div>
           </div>
         </div>
 
         <!-- Слайд 3 -->
         <div class="slide">
           <div class="slide__text">
-            Мирная жизнь города, наращивающего промышленную мощь, была прервана 22 июня 1941 года. Вся инфраструктура, которая до войны обеспечивала развитие страны, в считанные месяцы должна была быть перестроена для нужд фронта.
+            Мирная жизнь города, наращивающего промышленную мощь, была прервана 22 июня 1941 года. Вся инфраструктура, которая до войны обеспечивала развитие страны, в считанные месяцы должна была быть перестроена для нужд фронта. <br><br> Горький с его заводами и мостами мгновенно стал стратегической целью. Началась мобилизация, а промышленность переводилась на военные рельсы с первых же дней войны.
           </div>
-          <div class="slide__image"></div>
+          
+          <div class="slide__gallery gallery-top">
+            <div class="slide__image" style="background-image: url('img/slider/slide3/chakolov_fly.jpg');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide3/on_minina.jpg');"></div>
+          </div>
+          <div class="slide__gallery gallery-bottom">
+            <div class="slide__image" style="background-image: url('img/slider/slide3/on_minina_second.jpg');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide3/tank_in_gaz.jpg');"></div>
+            <div class="slide__image" style="background-image: url('img/slider/slide3/on_pl_gorkovo.jpg');"></div>
+          </div>
         </div>
 
         <!-- Кнопки навигации -->
@@ -105,12 +124,80 @@
     </div>
   </section>
 
+    <!-- БЛОК 3: ГОРЬКИЙ В ПЛАНЕ БАРБАРОССА -->
+  <section class="barbarossa">
+    <!-- Фоновое изображение (карта) -->
+    <div class="barbarossa__bg" style="background-image: url('img/map_nn.jpg');"></div>
+    
+    <div class="barbarossa__container">
+      <!-- Левая часть: Текст -->
+      <div class="barbarossa__content">
+        <h2 class="barbarossa__title">Горький в плане «Барбаросса»</h2>
+        <div class="barbarossa__text">
+          <p>
+            Город Горький занимал особое место в планах нацистского командования. Согласно директиве № 21 (план «Барбаросса»), город рассматривался как один из ключевых объектов для захвата или уничтожения. 
+          </p>
+          <p>
+            Немецкие стратеги понимали: пока работают заводы Горького, вермахт не сможет получить превосходство. <strong>Горький был включен в список городов, подлежащих полному разрушению</strong> вместе с Москвой, Ленинградом и Киевом.
+          </p>
+          <p>
+            Именно поэтому с первых месяцев войны город стал объектом пристального внимания люфтваффе. Немецкая авиация начала регулярные разведывательные полеты над Волгой и Окой, чтобы нанести максимальный урон промышленному сердцу Советского Союза.
+          </p>
+        </div>
+      </div>
+
+            <!-- Правая часть: Слайдер с фотографиями -->
+      <div class="barbarossa__gallery">
+        <div class="b-slider">
+          
+          <!-- Слайд 1 -->
+          <div class="b-slide active">
+            <div class="b-slide__img-wrapper">
+              <img src="img/nn_in_plan_1.jpg" alt="Фото 1" class="b-slide__img">
+            </div>
+            <div class="b-slide__caption">Аэрофотосъёмка Горького с указанием целей для бомбардировок. Стратегический центр «Кремль»:</div>
+          </div>
+
+          <!-- Слайд 2 -->
+          <div class="b-slide">
+            <div class="b-slide__img-wrapper">
+              <img src="img/nn_in_plan_2.jpg" alt="Фото 2" class="b-slide__img">
+            </div>
+            <div class="b-slide__caption">Немецкая карта Горького с указанием целей для бомбардировок</div>
+          </div>
+
+          <!-- Кнопки управления -->
+          <div class="b-slider__controls">
+            <button class="b-slider__btn b-prev">&#8592;</button>
+            <div class="b-slider__dots">
+              <span class="b-dot active"></span>
+              <span class="b-dot"></span>
+            </div>
+            <button class="b-slider__btn b-next">&#8594;</button>
+          </div>
+
+        </div>
+      </div>
+  </section>
+
+    <!-- БЛОК 4: КАРТА -->
+  <section class="map-section">
+    <div class="map-section__container">
+      <h2 class="map-section__title">География обороны</h2>
+      <p class="map-section__subtitle">Нажмите на маркеры, чтобы узнать больше о ключевых объектах города.</p>
+      
+      <!-- Контейнер для карты -->
+      <div id="map"></div>
+    </div>
+  </section>
+
   </main>
 
   <footer id="site-footer">
     <!-- сюда позже: подвал -->
   </footer>
-
+<!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/main.js"></script>
     <!-- Модальное окно для просмотра картинок -->
   <div class="lightbox" id="lightbox">

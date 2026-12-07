@@ -2,11 +2,17 @@
 
 .about-gorky {
   background-color: #0d0d0d;
-  padding: 80px 0 120px 0;
+  min-height: 100dvh; 
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  padding: 40px 0; /* Можно оставить для внутреннего контента */
+  padding-bottom: 0; /* <--- Добавьте это, чтобы убрать зазор снизу */
 }
 
 .about-gorky__container {
-  max-width: 1200px;
+  max-width: 1300px; /* Сделали еще шире */
+  width: 100%;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -17,7 +23,7 @@
   color: #c9a227;
   text-transform: uppercase;
   letter-spacing: 3px;
-  margin-bottom: 50px;
+  margin-bottom: 30px;
   text-align: center;
 }
 
@@ -25,18 +31,15 @@
 .slider {
   position: relative;
   width: 100%;
-  /* Убираем жесткую высоту, пусть подстраивается под контент */
-  min-height: 400px; 
+  min-height: 500px; 
 }
 
-/* По умолчанию слайды скрыты */
 .slide {
   display: none; 
   flex-direction: column;
   width: 100%;
 }
 
-/* Показываем только активный слайд */
 .slide.active {
   display: flex;
 }
@@ -52,34 +55,48 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* Классы, которые будет добавлять JS для анимации */
-.slide.anim-next {
-  animation: slideInRight 0.6s ease-in-out forwards;
-}
-
-.slide.anim-prev {
-  animation: slideInLeft 0.6s ease-in-out forwards;
-}
+.slide.anim-next { animation: slideInRight 0.6s ease-in-out forwards; }
+.slide.anim-prev { animation: slideInLeft 0.6s ease-in-out forwards; }
 
 /* Текст */
 .slide__text {
   font-family: 'Georgia', 'Times New Roman', serif;
-  font-size: clamp(16px, 1.8vw, 19px);
+  font-size: clamp(16px, 1.4vw, 18px); /* Чуть уменьшили шрифт, так как текста стало больше */
   color: #e8e2d5;
-  line-height: 1.8;
-  margin-bottom: 40px;
+  line-height: 1.7;
+  margin-bottom: 30px;
   text-align: center;
-  /* Убираем min-height, чтобы не было пустых дыр */
+  max-width: 1000px; /* Ограничили ширину текста для удобства чтения */
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.slide__text strong {
-  color: #ffffff;
+.slide__text strong { color: #ffffff; }
+
+/* ===== СЕТКА КАРТИНОК (2 СВЕРХУ, 3 СНИЗУ) ===== */
+.slide__gallery {
+  display: grid;
+  gap: 15px;
+  width: 100%;
 }
 
-/* Картинки */
+/* Верхний ряд: 2 картинки */
+.gallery-top {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 15px;
+}
+
+/* Нижний ряд: 3 картинки */
+.gallery-bottom {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Стили для самих картинок */
 .slide__image {
   width: 100%;
-  height: 400px;
+  height: 22vh; /* Высота зависит от высоты экрана */
+  min-height: 150px;
+  max-height: 250px;
   background-size: cover;
   background-position: center;
   border: 1px solid #2a2a2a;
@@ -91,18 +108,8 @@
 .slide__image:hover {
   filter: grayscale(0%);
   transform: scale(1.02);
-}
-
-/* Сетка для трех картинок в одном слайде */
-.slide__gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  width: 100%;
-}
-
-.slide__gallery .slide__image {
-  height: 280px;
+  z-index: 2;
+  position: relative;
 }
 
 /* ===== УПРАВЛЕНИЕ СЛАЙДЕРОМ ===== */
@@ -111,7 +118,7 @@
   justify-content: center;
   align-items: center;
   gap: 30px;
-  margin-top: 40px;
+  margin-top: 30px;
 }
 
 .slider__btn {
@@ -133,11 +140,7 @@
   color: #0d0d0d;
 }
 
-/* Точки */
-.slider__dots {
-  display: flex;
-  gap: 12px;
-}
+.slider__dots { display: flex; gap: 12px; }
 
 .dot {
   width: 10px;
@@ -158,10 +161,7 @@
   display: none;
   position: fixed;
   z-index: 9999;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0; width: 100%; height: 100%;
   background-color: rgba(0, 0, 0, 0.9);
   align-items: center;
   justify-content: center;
@@ -169,10 +169,7 @@
   transition: opacity 0.3s ease;
 }
 
-.lightbox.active {
-  display: flex;
-  opacity: 1;
-}
+.lightbox.active { display: flex; opacity: 1; }
 
 .lightbox__img {
   max-width: 90%;
@@ -183,34 +180,21 @@
   transition: transform 0.3s ease;
 }
 
-.lightbox.active .lightbox__img {
-  transform: scale(1);
-}
+.lightbox.active .lightbox__img { transform: scale(1); }
 
 .lightbox__close {
   position: absolute;
-  top: 20px;
-  right: 40px;
-  color: #fff;
-  font-size: 40px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: color 0.2s;
+  top: 20px; right: 40px;
+  color: #fff; font-size: 40px; font-weight: bold;
+  cursor: pointer; transition: color 0.2s;
 }
 
-.lightbox__close:hover {
-  color: #c9a227;
-}
+.lightbox__close:hover { color: #c9a227; }
 
 /* Адаптивность */
 @media (max-width: 768px) {
-  .slide__gallery {
-    grid-template-columns: 1fr;
-  }
-  .slide__gallery .slide__image {
-    height: 200px;
-  }
-  .slide__image {
-    height: 250px;
-  }
+  .about-gorky { padding: 60px 0; align-items: flex-start; }
+  .gallery-top, .gallery-bottom { grid-template-columns: 1fr; }
+  .slide__image { height: 200px; }
+  .slide__text { font-size: 30px; }
 }

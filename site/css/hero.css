@@ -1,7 +1,7 @@
 /* ===== ТИТУЛЬНИК ===== */
 .hero {
   position: relative;
-  min-height: 100vh; /* Изменили height на min-height */
+  min-height: 100dvh; /* Изменили height на min-height */
   display: flex;
   align-items: center;
   justify-content: center;

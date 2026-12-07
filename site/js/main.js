@@ -145,4 +145,108 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+   // ==========================================
+  // 4. СЛАЙДЕР В БЛОКЕ "БАРБАРОССА"
+  // ==========================================
+  const bSlides = document.querySelectorAll('.b-slide');
+  const bDots = document.querySelectorAll('.b-dot');
+  const bPrevBtn = document.querySelector('.b-prev');
+  const bNextBtn = document.querySelector('.b-next');
+  
+  if (bSlides.length > 0) {
+    let bCurrent = 0;
+
+    function showBSlide(index, direction) {
+      bSlides.forEach(slide => {
+        slide.classList.remove('active', 'anim-next', 'anim-prev');
+      });
+      bDots.forEach(dot => dot.classList.remove('active'));
+      
+      // Показываем нужный слайд
+      bSlides[index].classList.add('active');
+      
+      // Добавляем класс направления для анимации
+      if (direction === 'next') {
+        bSlides[index].classList.add('anim-next');
+      } else {
+        bSlides[index].classList.add('anim-prev');
+      }
+
+      if (bDots[index]) bDots[index].classList.add('active');
+    }
+
+    if (bNextBtn && bPrevBtn) {
+      bNextBtn.addEventListener('click', () => {
+        bCurrent = (bCurrent + 1) % bSlides.length;
+        showBSlide(bCurrent, 'next');
+      });
+      bPrevBtn.addEventListener('click', () => {
+        bCurrent = (bCurrent - 1 + bSlides.length) % bSlides.length;
+        showBSlide(bCurrent, 'prev');
+      });
+    }
+
+    bDots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        if (index === bCurrent) return;
+        const direction = index > bCurrent ? 'next' : 'prev';
+        bCurrent = index;
+        showBSlide(bCurrent, direction);
+      });
+    });
+  }
+   // ==========================================
+  // 5. ИНТЕРАКТИВНАЯ КАРТА (LEAFLET)
+  // ==========================================
+  const mapContainer = document.getElementById('map');
+  
+  if (mapContainer) {
+    // 1. Инициализируем карту и центрируем её на Нижнем Новгороде
+    // Координаты: широта, долгота
+    const map = L.map('map').setView([56.326944, 44.005556], 12);
+
+    // 2. Добавляем слой карты (OpenStreetMap)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // 3. Создаем иконку (по умолчанию маркеры могут не отображаться из-за путей в Leaflet)
+    // Можно использовать стандартную, но мы зададим кастомную или просто настроим пути:
+    const factoryIcon = L.icon({
+      iconUrl: 'img/icon-factory.svg', // Путь к нашей SVG иконке
+      iconSize: [36, 36],              // Размер иконки (ширина, высота)
+      iconAnchor: [18, 36],            // Точка привязки (низ иконки по центру)
+      popupAnchor: [0, -36]            // Где откроется окошко относительно иконки
+    });
+
+    // 4. Добавляем маркеры (можно добавить сколько угодно)
+    
+    // Маркер 1: Горьковский автомобильный завод (ГАЗ)
+    L.marker([56.254737, 43.893113], {icon: factoryIcon})
+      .addTo(map)
+      .bindPopup('<b>Горьковский автомобильный завод (ГАЗ)</b><br>Крупнейшее предприятие, выпускавшее танки Т-60, Т-70 и СУ-76.');
+
+    // Маркер 2: Завод «Красное Сормово»
+    L.marker([56.353684, 43.873413], {icon: factoryIcon})
+      .addTo(map)
+      .bindPopup('<b>Завод «Красное Сормово»</b><br>Выпускал танки Т-34 и подводные лодки.');
+
+    // Маркер 3: Сокол
+    L.marker([56.327391, 43.857522], {icon: factoryIcon})
+      .addTo(map)
+      .bindPopup('<b>Авиастроительный завод «Сокол»</b><br>Выпускал авиацию');
+      // Маркер 4: Двигатель революции
+    L.marker([56.264862, 43.930833], {icon: factoryIcon})
+      .addTo(map)
+      .bindPopup('<b>Двигатель революции</b><br>Выпускал авиацию');
+       // Маркер 5: Новое Сормово
+    L.marker([56.322230, 43.925911], {icon: factoryIcon})
+      .addTo(map)
+      .bindPopup('<b>Новое Сормово</b><br>Выпускал авиацию');
+       // Маркер 6: Нител
+      L.marker([56.254167, 43.968724], {icon: factoryIcon})
+      .addTo(map)
+      .bindPopup('<b>Нител</b><br>Выпускал авиацию');
+  }
 });

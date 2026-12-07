@@ -1,7 +1,13 @@
 /* Сброс */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* Это важно для плавного скролла */
+  scroll-behavior: smooth; 
+}
 
 /* Палитра и типографика */
 :root {
@@ -19,6 +25,13 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  margin: 0;
+  padding: 0;
 }
 
 a { color: var(--accent); text-decoration: none; }
