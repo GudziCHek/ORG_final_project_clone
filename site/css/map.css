@@ -56,3 +56,135 @@
 .leaflet-control-attribution {
   display: none !important;
 }
+/* --- Стили для маршрутных маркеров --- */
+
+.custom-route-marker {
+  background: none;
+  border: none;
+}
+
+/* Обертка для маркера, чтобы позиционировать цифру относительно капли */
+.marker-wrapper {
+  position: relative;
+  width: 32px;
+  height: 48px;
+}
+
+/* Сама иконка (капля) */
+.marker-wrapper img {
+  width: 100%;
+  height: 100%;
+  filter: none !important;
+  display: block;
+}
+
+/* Плашка с цифрой (Медальон) */
+.marker-number {
+  position: absolute;
+  top: -20px;          /* Сдвигаем чуть выше верхнего края капли */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  background-color: #161616; /* Темный фон */
+  color: #c9a227;            /* Желтая цифра */
+  border: 2px solid #c9a227; /* Желтая рамка */
+  border-radius: 50%;
+  
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
+  font-weight: bold;
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.8); /* Тень для объема */
+  z-index: 10;
+}
+/* --- Стилизация всплывающего окна (попапа) Leaflet --- */
+.leaflet-popup-content-wrapper {
+  background-color: #161616;
+  color: #e8e2d5;
+  border: 1px solid #c9a227;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+  padding: 0; /* Убираем стандартные отступы, зададим свои */
+}
+
+.leaflet-popup-tip {
+  background-color: #161616;
+  border-top: 1px solid #c9a227;
+  border-left: 1px solid #c9a227;
+}
+
+.leaflet-popup-close-button {
+  color: #c9a227 !important;
+  padding: 8px 8px 0 0 !important;
+}
+
+/* Обязательно задаем ширину для контента попапа, чтобы он не сжимался */
+.leaflet-popup-content {
+  margin: 15px;
+  width: 320px !important; /* Фиксированная ширина окна */
+}
+
+/* Внутренняя разметка попапа */
+.popup-layout {
+  font-family: 'Georgia', serif;
+}
+
+.popup-title {
+  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
+  font-size: 16px;
+  color: #c9a227;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* Блок с описанием и фото */
+.popup-body {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* Текст слева */
+.popup-desc {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a8a196;
+}
+
+/* Фото справа */
+.popup-image {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #2a2a2a;
+  flex-shrink: 0; /* Запрещаем картинке сжиматься */
+}
+
+/* Кнопка внизу */
+.popup-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: transparent;
+  color: #ffffff !important;          
+  border: 1px solid #c9a227;
+  padding: 8px 0;
+  text-decoration: none;
+  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.popup-btn:hover {
+  background-color: #c9a227;
+  color: #0d0d0d !important;
+}
