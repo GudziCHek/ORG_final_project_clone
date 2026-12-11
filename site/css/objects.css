@@ -1,0 +1,309 @@
+/* ===== БЛОК 5: ОБЪЕКТЫ ===== */
+
+.objects-section {
+  background-color: #0d0d0d;
+  padding: 100px 0;
+}
+
+.objects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Карточка объекта */
+.object-card {
+  background-color: #161616;
+  border: 1px solid #2a2a2a;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* --- АНИМАЦИЯ ЗАГОЛОВКА --- */
+.object-card__header {
+  padding: 40px;
+  position: relative;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.object-card__title {
+  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
+  /* Уменьшили минимальный размер с 24px до 18px, 
+     чтобы длинные названия помещались на экранах ноутбуков */
+  font-size: clamp(18px, 2.5vw, 42px); 
+  color: #c9a227;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+  
+  /* Разрешаем перенос строки, если текст совсем не влезает */
+  white-space: normal; 
+  text-align: center; 
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.object-card__title {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+/* Когда карточка в зоне видимости (класс is-visible добавляется через JS) */
+.object-card.is-visible .object-card__title {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Когда карточка активна (открыта), заголовок уменьшается и уезжает в угол */
+.object-card.is-open .object-card__header {
+  padding: 20px 30px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.object-card.is-open .object-card__title {
+  font-size: clamp(20px, 2vw, 28px);
+  text-align: left;
+  transform: translateX(0);
+}
+
+/* --- ПАНЕЛЬ ВКЛАДОК (TOOLBAR) --- */
+.object-card__toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 0 30px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  overflow-x: auto;
+  
+  /* Скрыта по умолчанию */
+  max-height: 0;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.object-card.is-open .object-card__toolbar {
+  max-height: 100px;
+  opacity: 1;
+  padding: 15px 30px;
+}
+
+.tab-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: #a8a196;
+  padding: 8px 16px;
+  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: #ffffff;
+}
+
+.tab-btn.active {
+  color: #c9a227;
+  border-bottom: 2px solid #c9a227;
+}
+
+/* --- КОНТЕНТ ВКЛАДОК --- */
+.object-card__content {
+  display: grid;
+  grid-template-rows: 0fr; /* Высота 0, когда закрыто */
+  padding: 0 30px;
+  opacity: 0;
+  transition: grid-template-rows 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
+}
+
+/* Когда карточка открыта — плавно раскрываем */
+.object-card.is-open .object-card__content {
+  grid-template-rows: 1fr; /* Раскрывается до нужной высоты */
+  padding: 30px;
+  opacity: 1;
+}
+
+/* Обертка для контента (нужна для работы grid-анимации) */
+.object-card__content-inner {
+  overflow: hidden; 
+}
+
+/* Скрытие/показ самих вкладок */
+.tab-content {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Стили текста */
+.object-card__content p {
+  font-family: 'Georgia', serif;
+  font-size: 17px;
+  color: #e8e2d5;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* Стили цитат */
+blockquote {
+  margin-bottom: 25px;
+  padding-left: 20px;
+  border-left: 3px solid #c9a227;
+}
+
+blockquote p {
+  font-style: italic;
+  color: #ffffff !important;
+}
+
+blockquote cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #a8a196;
+  font-family: 'Avenir Next LT Pro', sans-serif;
+}
+
+/* Галерея внутри вкладки */
+.object-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.object-gallery__img {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #2a2a2a;
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+  cursor: pointer;
+}
+
+.object-gallery__img:hover {
+  filter: grayscale(0%);
+}
+/* ===== СЛАЙДЕР ВНУТРИ ВКЛАДКИ "ФОТОГРАФИИ" ===== */
+
+.obj-slider {
+  position: relative;
+  width: 100%;
+  max-width: 800px; /* Ограничиваем ширину, чтобы фото не было гигантским */
+  margin: 0 auto;
+}
+
+.obj-slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.obj-slide.active {
+  display: flex;
+  animation: objFadeIn 0.5s ease-in-out forwards;
+}
+
+@keyframes objFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Фиксированная рамка для фото */
+.obj-slide__img-wrapper {
+  width: 100%;
+  height: 50vh; /* Высота фото */
+  max-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+}
+
+.obj-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Фото вписывается целиком */
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+}
+
+.obj-slide__img:hover {
+  filter: grayscale(0%);
+}
+
+/* Подпись под фото */
+.obj-slide__caption {
+  font-family: 'Georgia', serif;
+  font-size: 15px;
+  color: #a8a196;
+  margin-top: 15px;
+  text-align: center;
+  font-style: italic;
+  min-height: 40px; /* Чтобы кнопки не прыгали */
+}
+
+/* Кнопки управления */
+.obj-slider__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.obj-slider__btn {
+  background: none;
+  border: 1px solid #c9a227;
+  color: #c9a227;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.obj-slider__btn:hover {
+  background: #c9a227;
+  color: #0d0d0d;
+}
+
+.obj-slider__dots {
+  display: flex;
+  gap: 10px;
+}
+
+.obj-dot {
+  width: 8px;
+  height: 8px;
+  background: #555;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.obj-dot.active {
+  background: #c9a227;
+}
+
+/* Класс для выделения текста желтым цветом */
+.text-accent {
+  color: #c9a227;
+  font-weight: bold;
+}

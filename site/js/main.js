@@ -11,27 +11,20 @@ document.addEventListener('DOMContentLoaded', () => {
     heroSection.addEventListener('mousemove', (e) => {
       const width = window.innerWidth;
       const height = window.innerHeight;
-
-      // Положение курсора относительно центра
       const mouseX = e.clientX - width / 2;
       const mouseY = e.clientY - height / 2;
-
-      // Коэффициент 80 делает движение заметно активнее
       const moveX = (mouseX / width) * 80; 
       const moveY = (mouseY / height) * 80;
-
-      // Применяем смещение
       heroBg.style.transform = `translate(${-moveX}px, ${-moveY}px)`;
     });
 
-    // Возвращаем в исходное положение при уходе мыши
     heroSection.addEventListener('mouseleave', () => {
       heroBg.style.transform = `translate(0px, 0px)`;
     });
   }
 
   // ==========================================
-  // 2. ЛОГИКА СЛАЙДЕРА
+  // 2. ЛОГИКА СЛАЙДЕРА (БЛОК "ГОРЬКИЙ НАКАНУНЕ ВОЙНЫ")
   // ==========================================
   const slides = document.querySelectorAll('.slide');
   const dots = document.querySelectorAll('.dot');
@@ -40,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   if (slides.length > 0) {
     let currentSlide = 0;
-    let isAnimating = false; // Защита от быстрых кликов
+    let isAnimating = false;
 
     function showSlide(index, direction) {
       if (isAnimating || index === currentSlide) return;
@@ -49,27 +42,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = slides[currentSlide];
       const next = slides[index];
 
-      // 1. Мгновенно скрываем старый слайд
       current.classList.remove('active');
-
-      // 2. Показываем новый слайд и добавляем ему класс анимации
       next.classList.add('active');
-      
-      // Удаляем старые классы анимации, если они были
       next.classList.remove('anim-next', 'anim-prev');
       
-      // Добавляем нужный класс (направление)
       if (direction === 'next') {
         next.classList.add('anim-next');
       } else {
         next.classList.add('anim-prev');
       }
 
-      // Обновляем точки
       dots.forEach(dot => dot.classList.remove('active'));
       if (dots[index]) dots[index].classList.add('active');
 
-      // 3. Ждем окончания анимации (600мс), чтобы разблокировать кнопки
       setTimeout(() => {
         next.classList.remove('anim-next', 'anim-prev');
         currentSlide = index;
@@ -101,22 +86,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-   // ==========================================
+  // ==========================================
   // 3. ЛАЙТБОКС (УВЕЛИЧЕНИЕ КАРТИНОК)
   // ==========================================
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
-  // Находим все картинки внутри слайдера
   const slideImages = document.querySelectorAll('.slide__image'); 
   const closeBtn = document.querySelector('.lightbox__close');
 
   if (lightbox && slideImages.length > 0) {
-    // Открытие при клике на картинку
     slideImages.forEach(img => {
       img.addEventListener('click', function() {
-        // Берем ссылку на фон из inline-стиля (например, url('img/...'))
         const bgImage = this.style.backgroundImage;
-        // Вытаскиваем сам путь из скобок
         const imageUrl = bgImage.slice(5, -2); 
         
         if (imageUrl) {
@@ -126,26 +107,24 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Закрытие по клику на крестик
     closeBtn.addEventListener('click', () => {
       lightbox.classList.remove('active');
     });
 
-    // Закрытие по клику на темный фон вокруг картинки
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) {
         lightbox.classList.remove('active');
       }
     });
 
-    // Закрытие по нажатию клавиши Esc
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && lightbox.classList.contains('active')) {
         lightbox.classList.remove('active');
       }
     });
   }
-   // ==========================================
+
+  // ==========================================
   // 4. СЛАЙДЕР В БЛОКЕ "БАРБАРОССА"
   // ==========================================
   const bSlides = document.querySelectorAll('.b-slide');
@@ -162,10 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       bDots.forEach(dot => dot.classList.remove('active'));
       
-      // Показываем нужный слайд
       bSlides[index].classList.add('active');
       
-      // Добавляем класс направления для анимации
       if (direction === 'next') {
         bSlides[index].classList.add('anim-next');
       } else {
@@ -195,41 +172,37 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
-   // ==========================================
+
+  // ==========================================
   // 5. ИНТЕРАКТИВНАЯ КАРТА (LEAFLET)
   // ==========================================
   const mapContainer = document.getElementById('map');
   
   if (mapContainer) {
-    // 1. Инициализируем карту и центрируем её на Нижнем Новгороде
-    // Координаты: широта, долгота
     const map = L.map('map').setView([56.326944, 44.005556], 12);
 
-    // 2. Добавляем слой карты (OpenStreetMap)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '© OpenStreetMap'
+      attribution: '© OpenStreetMap',
+      referrerPolicy: 'strict-origin-when-cross-origin'
     }).addTo(map);
 
-     // 3. ФУНКЦИЯ ДЛЯ СОЗДАНИЯ МАРКЕРА С ЦИФРОЙ
     function createNumberedIcon(number, iconType) {
       const iconPath = iconType === 'factory' ? 'img/icon-factory.svg' : 'img/icon-monument.svg';
       
       return L.divIcon({
         className: 'custom-route-marker',
-        // Оборачиваем картинку в div для правильного позиционирования цифры
         html: `
           <div class="marker-wrapper">
             <div class="marker-number">${number}</div>
             <img src="${iconPath}" />
           </div>
         `,
-        iconSize: [32, 48],     // Размер строго под каплю
-        iconAnchor: [16, 48],   // Низ капли (острие) указывает на карту
-        popupAnchor: [0, -48]   // Окошко открывается над каплей
+        iconSize: [32, 48],
+        iconAnchor: [16, 48],
+        popupAnchor: [0, -48]
       });
     }
-    // 4. ДОБАВЛЯЕМ МАРШРУТ (в порядке цифр)
 
     // 1. Завод «Красное Сормово»
     L.marker([56.353684, 43.873413], { icon: createNumberedIcon(1, 'factory') })
@@ -250,10 +223,19 @@ document.addEventListener('DOMContentLoaded', () => {
       .addTo(map)
       .bindPopup('<b>Авиастроительный завод «Сокол»</b><br>Выпускал авиацию');
 
-    // 3. Новое Сормово
-    L.marker([56.322230, 43.925911], { icon: createNumberedIcon(3, 'factory') })
+    // 3. Горьковский машино­строительный Завод № 92 имени И. В. Сталина
+    L.marker([56.327531, 43.907735], { icon: createNumberedIcon(3, 'factory') })
       .addTo(map)
-      .bindPopup('<b>Новое Сормово</b><br>Выпускал авиацию');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title"> Горьковский машино­строительный Завод № 92 имени И. В. Сталина</div>
+          <div class="popup-body">
+            <div class="popup-desc">К началу войны являлся одним из ведущих артиллерийских предприятий СССР</div>
+            <img src="img/objects/Gork_art_92/main_in_map.jpg" class="popup-image" alt="Красное Сормово">
+          </div>
+          <a href="#object-3" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
 
     // 4. Памятник Бойцам фронта и тыла
     L.marker([56.266855, 43.910019], { icon: createNumberedIcon(4, 'monument') })
@@ -263,7 +245,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Горьковский автомобильный завод (ГАЗ)
     L.marker([56.254737, 43.893113], { icon: createNumberedIcon(5, 'factory') })
       .addTo(map)
-      .bindPopup('<b>Горьковский автомобильный завод (ГАЗ)</b><br>Крупнейшее предприятие, выпускавшее танки Т-60, Т-70 и СУ-76.');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title">Горьковский автомобильный завод</div>
+          <div class="popup-body">
+            <img src="img/objects/GAZ/main_in_map.png" class="popup-image" alt="ГАЗ">
+            <div class="popup-desc">Крупнейшее предприятие, выпускавшее танки Т-60, Т-70 и СУ-76.</div>
+          </div>
+          <a href="#object-5" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
 
     // 6. Монумент боевой и трудовой славы автозаводцев
     L.marker([56.246616, 43.872356], { icon: createNumberedIcon(6, 'monument') })
@@ -290,4 +281,77 @@ document.addEventListener('DOMContentLoaded', () => {
       .addTo(map)
       .bindPopup('<b>Участникам войны и труженикам тыла</b><br>');
   }
+
+  // ==========================================
+  // 6. УНИВЕРСАЛЬНАЯ ЛОГИКА ДЛЯ ВСЕХ КАРТОЧЕК ОБЪЕКТОВ
+  // ==========================================
+  // Находим ВСЕ карточки на странице ОДИН РАЗ
+  const allObjectCards = document.querySelectorAll('.object-card');
+
+  allObjectCards.forEach(card => {
+    // 1. Делаем карточку видимой
+    card.classList.add('is-visible');
+
+    // 2. Открытие/закрытие при наведении мыши
+    card.addEventListener('mouseenter', () => {
+      card.classList.add('is-open');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('is-open');
+    });
+
+    // 3. Логика вкладок
+    const tabBtns = card.querySelectorAll('.tab-btn');
+    const tabContents = card.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const targetId = btn.getAttribute('data-target');
+        const targetContent = card.querySelector(`#${targetId}`);
+        if (targetContent) {
+          targetContent.classList.add('active');
+        }
+      });
+    });
+
+    // 4. Логика слайдера ВНУТРИ этой карточки
+    const objSlides = card.querySelectorAll('.obj-slide');
+    const objDots = card.querySelectorAll('.obj-dot');
+    const objPrev = card.querySelector('.obj-prev');
+    const objNext = card.querySelector('.obj-next');
+
+    if (objSlides.length > 0) {
+      let objCurrent = 0;
+
+      const showObjSlide = (index) => {
+        objSlides.forEach(s => s.classList.remove('active'));
+        objDots.forEach(d => d.classList.remove('active'));
+        
+        objSlides[index].classList.add('active');
+        if (objDots[index]) objDots[index].classList.add('active');
+      };
+
+      if (objNext && objPrev) {
+        objNext.addEventListener('click', () => {
+          objCurrent = (objCurrent + 1) % objSlides.length;
+          showObjSlide(objCurrent);
+        });
+        objPrev.addEventListener('click', () => {
+          objCurrent = (objCurrent - 1 + objSlides.length) % objSlides.length;
+          showObjSlide(objCurrent);
+        });
+      }
+
+      objDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          objCurrent = index;
+          showObjSlide(objCurrent);
+        });
+      });
+    }
+  });
 });

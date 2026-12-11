@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Нижний Новгород в годы Великой Отечественной войны</title>
 
   <!-- Leaflet CSS -->
@@ -15,6 +16,8 @@
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/barbarossa.css">
   <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/objects.css">
+
 </head>
 <body>
 
@@ -166,11 +169,19 @@
             <div class="b-slide__caption">Немецкая карта Горького с указанием целей для бомбардировок</div>
           </div>
 
+          <!-- Слайд 3 -->
+          <div class="b-slide">
+            <div class="b-slide__img-wrapper">
+              <img src="img/nn_in_plan_3.jpg" alt="Фото 2" class="b-slide__img">
+            </div>
+            <div class="b-slide__caption">Аэрофотосъемка Горького с указанием Машзавода №92 и окрестностями</div>
+          </div>
           <!-- Кнопки управления -->
           <div class="b-slider__controls">
             <button class="b-slider__btn b-prev">&#8592;</button>
             <div class="b-slider__dots">
               <span class="b-dot active"></span>
+              <span class="b-dot"></span>
               <span class="b-dot"></span>
             </div>
             <button class="b-slider__btn b-next">&#8594;</button>
@@ -191,6 +202,241 @@
     </div>
   </section>
 
+    <!-- БЛОК 5: ОБЪЕКТЫ -->
+  <!-- 3: ЗАВОД № 92 (НОВОЕ СОРМОВО) -->
+  <section class="objects-section" id="object-3">
+    <div class="objects-container">
+      
+      <div class="object-card" id="zavod92-card">
+        
+        <div class="object-card__header">
+          <h2 class="object-card__title">Горьковский машиностроительный завод № 92</h2>
+        </div>
+
+        <div class="object-card__toolbar">
+          <button class="tab-btn active" data-target="z92-tab-general">Общие сведения</button>
+          <button class="tab-btn" data-target="z92-tab-war">Война</button>
+          <button class="tab-btn" data-target="z92-tab-quotes">Цитаты</button>
+          <button class="tab-btn" data-target="z92-tab-photos">Фотографии</button>
+        </div>
+
+        <div class="object-card__content">
+            <div class="object-card__content-inner">
+
+          <!-- Вкладка 1: Общие сведения -->
+          <div class="tab-content active" id="z92-tab-general">
+            <p>Горьковский машиностроительный завод № 92 первоначально создавался как металлургический филиал завода «Красное Сормово», в связи с чем получил название «Новое Сормово».</p>
+            <p>В 1929 году на территории будущего предприятия был введён в эксплуатацию кузнечно-прессовый цех. В 1930 году завод получил самостоятельный статус, а в 1931 году его строительство было включено в число важнейших строек первой пятилетки.</p>
+            <p>В 1934 году на заводе было создано артиллерийское конструкторское бюро под руководством инженера <span class="text-accent">В. Г. Грабина</span>. В довоенные годы здесь было освоено производство дивизионных пушек Ф-22 и Ф-22 УСВ. В 1939 году завод был награждён орденом Ленина за создание артиллерийского вооружения.</p>
+          </div>
+
+          <!-- Вкладка 2: Война -->
+          <div class="tab-content text-highlight" id="z92-tab-war">
+            <p>К началу Великой Отечественной войны завод № 92 им. И. В. Сталина являлся одним из ведущих артиллерийских предприятий СССР. Под руководством директора А. С. Еляна и главного конструктора В. Г. Грабина завод значительно увеличил объёмы производства вооружения. Рабочие трудились в две смены по 12 часов, нередко оставаясь на предприятии до окончания срочных работ. Места ушедших на фронт работников занимали женщины и подростки.</p>
+            <p>Одной из наиболее известных разработок предприятия стала дивизионная пушка <span class="text-accent">ЗИС-3</span>. Первые партии орудий поступили на фронт ещё в 1941 г., а в феврале 1942 г. пушка была официально принята на вооружение Красной Армии. На заводе было организовано её конвейерное производство. Кроме того, предприятие выпускало противотанковые пушки ЗИС-2, танковые пушки Ф-34, устанавливавшиеся на танки Т-34, и другие артиллерийские системы.</p>
+            <p>К концу 1941 г., по воспоминаниям В. Г. Грабина, выпуск орудий вырос в 5,5 раза по сравнению с прежним уровнем. Всего за годы войны завод изготовил <span class="text-accent">около 100 тыс. артиллерийских орудий</span> — примерно четверть общего производства артиллерии в Советском Союзе. В 1943 г. коллектив завода также участвовал в восстановлении Горьковского автомобильного завода после немецких бомбардировок.</p>
+          </div>
+
+          <!-- Вкладка 3: Цитаты -->
+          <div class="tab-content" id="z92-tab-quotes">
+            <blockquote>
+              <p>«Но мы понимали, как важен для страны наш труд».</p>
+              <cite>— Анна Ивановна Пекосина, работница завода</cite>
+            </blockquote>
+            <blockquote>
+              <p>«Страшное время было. На работу шли под бомбёжкой».</p>
+              <cite>— Галина Фёдоровна Чугрина, работница заводской типографии</cite>
+            </blockquote>
+            <blockquote>
+              <p>«К концу 1941 года мы стали давать пушек в 5,5 раза больше прежнего».</p>
+              <cite>— В. Г. Грабин, главный конструктор завода № 92</cite>
+            </blockquote>
+            <blockquote>
+              <p>«Эта пушка — шедевр в проектировании артиллерийских систем».</p>
+              <cite>— И. В. Сталин, об орудии ЗИС-3 (по воспоминаниям В. Г. Грабина)</cite>
+            </blockquote>
+          </div>
+
+          <!-- Вкладка 4: Фотографии -->
+          <div class="tab-content" id="z92-tab-photos">
+            <div class="obj-slider">
+              
+              <!-- Слайд 1 -->
+              <div class="obj-slide active">
+                <div class="obj-slide__img-wrapper">
+                  <!-- Замените путь на фото завода 92 -->
+                  <img src="img/objects/Gork_art_92/ZIS_3.jpg" alt="Завод 92" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  Новые 76,2-мм дивизионные орудия ЗИС-3 образца 1942 г. и 57-мм противотанковые орудия ЗИС-2 образца 1943 г., перед отправкой в войска.
+                </div>
+              </div>
+
+              <!-- Слайд 2 -->
+              <div class="obj-slide">
+                <div class="obj-slide__img-wrapper">
+                  <img src="img/objects/Gork_art_92/sborka_2_ZIS_3.jpg" alt="Пушка ЗИС-3" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  Сборка 76,2-мм дивизионных орудий ЗИС-3 образца 1942 в цехе завода.                 
+                </div>
+              </div>
+              <!-- Слайд 3 -->
+              <div class="obj-slide">
+                <div class="obj-slide__img-wrapper">
+                  <img src="img/objects/Gork_art_92/sborka_ZIS_3.jpg" alt="Пушка ЗИС-3" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  Сборка 76,2-мм дивизионных орудий ЗИС-3 образца 1942 в цехе завода.            
+                </div>
+              </div>
+
+              <!-- Слайд 4 -->
+              <div class="obj-slide">
+                <div class="obj-slide__img-wrapper">
+                  <img src="img/objects/Gork_art_92/sborka_3_ZIS_3.jpg" alt="Пушка ЗИС-3" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  Сборка 76,2-мм дивизионных орудий ЗИС-3 образца 1942 в цехе завода.                 
+                </div>
+              </div>
+              <!-- Кнопки управления -->
+              <div class="obj-slider__controls">
+                <button class="obj-slider__btn obj-prev">&#8592;</button>
+                <div class="obj-slider__dots">
+                  <span class="obj-dot active"></span>
+                  <span class="obj-dot"></span>
+                  <span class="obj-dot"></span>
+                  <span class="obj-dot"></span>
+                </div>
+                <button class="obj-slider__btn obj-next">&#8594;</button>
+              </div>
+
+            </div>
+          </div>
+          </div>  
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 5: Горьковский автомобильный завод -->
+  <section class="objects-section" id="object-5">
+    <div class="objects-container">
+      
+      <!-- Карточка объекта -->
+      <div class="object-card" id="gaz-card">
+        
+        <!-- Верхняя часть: Заголовок, который анимируется -->
+        <div class="object-card__header">
+          <h2 class="object-card__title">Горьковский автомобильный завод (ГАЗ)</h2>
+        </div>
+
+        <!-- Панель с вкладками -->
+        <div class="object-card__toolbar">
+          <button class="tab-btn active" data-target="tab-general">Общие сведения</button>
+          <button class="tab-btn" data-target="tab-war">Война</button>
+          <button class="tab-btn" data-target="tab-quotes">Цитаты</button>
+          <button class="tab-btn" data-target="tab-photos">Фотографии</button>
+        </div>
+
+        <!-- Контент вкладок -->
+        <div class="object-card__content">
+          <div class="object-card__content-inner">
+          <!-- Вкладка 1: Общие сведения -->
+          <div class="tab-content active" id="tab-general">
+            <p>В 1929 году было принято решение о строительстве автомобильного завода в Нижнем Новгороде при техническом содействии американской компании Ford.</p>
+            <p>1 января 1932 года Нижегородский автомобильный завод вступил в строй действующих предприятий. 29 января 1932 года с конвейера сошёл первый грузовой автомобиль НАЗ-АА, впоследствии получивший название ГАЗ-АА и известный в народе как «полуторка».</p>
+            <p>Горьковский автомобильный завод — одно из крупнейших автомобилестроительных предприятий России, выпускающее коммерческие автомобили, микроавтобусы и грузовые машины семейств «ГАЗель», «Соболь» и других.</p>
+          </div>
+
+          <!-- Вкладка 2: Война -->
+          <div class="tab-content" id="tab-war">
+            <p>С началом <span class="text-accent">Великой Отечественной войны</span> завод был переориентирован на выпуск <span class="text-accent">военной техники</span>. Наряду с грузовыми автомобилями предприятие освоило производство <span class="text-accent">лёгких танков Т-60 и Т-70</span>, бронеавтомобилей БА-64, армейских автомобилей ГАЗ-64 и ГАЗ-67, самоходных артиллерийских установок СУ-76, боеприпасов и миномётов. Места ушедших на фронт мужчин заменяли <span class="text-accent">женщины и подростки</span>.</p>
+            <p>В июне 1943 г. завод подвергся массированным бомбардировкам немецкой авиации. Были разрушены производственные корпуса, повреждены главный конвейер, кузнечные и колёсные цеха. На помощь автозаводцам прибыли строители и монтажники из разных регионов СССР. За 100 дней и ночей автозавод был восстановлен, и 28 октября 1943 г. коллектив предприятия направил правительству рапорт о восстановлении завода.</p>
+            <p>Всего за годы войны ГАЗ выпустил 176 221 автомобиль, около 12 тыс. танков, более 9 тыс. самоходных установок, 24 тыс. миномётов и 232 тыс. автомобильных двигателей. Особую роль сыграли грузовики ГАЗ-АА, обеспечивавшие доставку продовольствия в блокадный Ленинград по «Дороге жизни».</p>
+          </div>
+
+          <!-- Вкладка 3: Цитаты -->
+          <div class="tab-content" id="tab-quotes">
+            <blockquote>
+              <p>«Война… Да, мы знали, что она назревает. И все же, как всякое нежелательное явление, она грянула для нас неожиданно».</p>
+              <cite>— И. К. Лоскутов, директор Горьковского автомобильного завода</cite>
+            </blockquote>
+            <blockquote>
+              <p>«И все-таки завод работал в три смены».</p>
+              <cite>— Т. А. Позднякова, инженер-технолог ГАЗа</cite>
+            </blockquote>
+            <blockquote>
+              <p>«Колесный цех восстанавливала вся страна».</p>
+              <cite>— Ф. Д. Чинченко, заместитель начальника цеха в 1943 г.</cite>
+            </blockquote>
+          </div>
+
+           <!-- Вкладка 4: Фотографии -->
+          <div class="tab-content" id="tab-photos">
+            
+            <div class="obj-slider">
+              
+              <!-- Слайд 1 -->
+              <div class="obj-slide active">
+                <div class="obj-slide__img-wrapper">
+                  <img src="img/objects/GAZ/KNN_005665_00239_1_t218_212933.jpg" alt="Рабочие ГАЗа" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  Фронтовая бригада Алексея Харламова. Литейный цех № 5. 1943 г.
+                </div>
+              </div>
+
+              <!-- Слайд 2 -->
+              <div class="obj-slide">
+                <div class="obj-slide__img-wrapper">
+                  <img src="img/objects/GAZ/KNN_005665_00234_1_t222_213209.jpg" alt="Разрушенный конвейер" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  Главный конвейер ГАЗа после вражеских налетов в июне 1943 года.
+                </div>
+              </div>
+
+              <!-- Слайд 3 -->
+              <div class="obj-slide">
+                <div class="obj-slide__img-wrapper">
+                  <img src="img/objects/GAZ/image007_97.jpg" alt="Разрушенный конвейер" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  Сборка мин на автозаводе. 1942 г.
+                </div>
+              </div>
+
+              <!-- Слайд 4 -->
+              <div class="obj-slide">
+                <div class="obj-slide__img-wrapper">
+                  <img src="img/objects/GAZ/image003_333.jpg" alt="Разрушенный конвейер" class="obj-slide__img">
+                </div>
+                <div class="obj-slide__caption">
+                  В танковом цехе Горьковского автозавода. Производство танков Т-70. Сентябрь 1943 г.
+                </div>
+              </div>
+
+              <!-- Кнопки управления -->
+              <div class="obj-slider__controls">
+                <button class="obj-slider__btn obj-prev">&#8592;</button>
+                <div class="obj-slider__dots">
+                  <span class="obj-dot active"></span>
+                  <span class="obj-dot"></span>
+                  <span class="obj-dot"></span>
+                  <span class="obj-dot"></span>
+                </div>
+                <button class="obj-slider__btn obj-next">&#8594;</button>
+              </div>
+
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
   </main>
 
   <footer id="site-footer">
