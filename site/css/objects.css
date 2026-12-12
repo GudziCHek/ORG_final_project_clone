@@ -2,22 +2,30 @@
 
 .objects-section {
   background-color: #0d0d0d;
-  padding: 100px 0;
 }
 
+/* Контейнер, в котором лежат карточки */
 .objects-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 40px 24px; /* Оставляем отступ только сверху и снизу для красоты */
 }
 
-/* Карточка объекта */
+/* Сама карточка */
 .object-card {
   background-color: #161616;
   border: 1px solid #2a2a2a;
   position: relative;
   overflow: hidden;
   transition: all 0.4s ease;
+  
+  /* СТРОГО ФИКСИРОВАННЫЙ ОТСТУП МЕЖДУ КАРТОЧКАМИ */
+  margin-bottom: 40px; 
+}
+
+/* Убираем отступ у последней карточки, чтобы не было пустоты в самом низу */
+.object-card:last-child {
+  margin-bottom: 0;
 }
 
 /* --- АНИМАЦИЯ ЗАГОЛОВКА --- */

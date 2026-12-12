@@ -269,7 +269,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // 8. Нител
     L.marker([56.254167, 43.968724], { icon: createNumberedIcon(8, 'factory') })
       .addTo(map)
-      .bindPopup('<b>Нител</b><br>Выпускал авиацию');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title"> Завод «НИТЕЛ»</div>
+          <div class="popup-body">
+            <div class="popup-desc">В годы войны радиотелефонный завод № 197 имени Ленина выпускал радиостанции, полевые телефоны и переговорные устройства для экипажей.</div>
+            <img src="img/objects/Nitel/01-zavod-1930e.jpg" class="popup-image" alt="Красное Сормово">
+          </div>
+          <a href="#object-8" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `)
 
     // 9. Памятник Бойцам фронта и труженикам тыла
     L.marker([56.290209, 43.996507], { icon: createNumberedIcon(9, 'monument') })
