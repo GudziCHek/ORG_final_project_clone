@@ -221,7 +221,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Авиастроительный завод «Сокол»
     L.marker([56.327391, 43.857522], { icon: createNumberedIcon(2, 'factory') })
       .addTo(map)
-      .bindPopup('<b>Авиастроительный завод «Сокол»</b><br>Выпускал авиацию');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title"> Авиастроительный завод «Сокол»</div>
+          <div class="popup-body">
+            <div class="popup-desc">Одно из старейших предприятий отечественной истребительной авиации, основанное в 1932 году.</div>
+            <img src="img/objects/sokol/la7.jpeg" class="popup-image" alt="Красное Сормово">
+          </div>
+          <a href="#object-2" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
 
     // 3. Горьковский машино­строительный Завод № 92 имени И. В. Сталина
     L.marker([56.327531, 43.907735], { icon: createNumberedIcon(3, 'factory') })
