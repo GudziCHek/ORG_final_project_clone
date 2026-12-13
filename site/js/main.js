@@ -211,8 +211,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="popup-layout">
           <div class="popup-title">Завод «Красное Сормово»</div>
           <div class="popup-body">
-            <div class="popup-desc">Выпускал танки Т-34 и подводные лодки.</div>
-            <img src="img/slider/slide2/red_sormovo.png" class="popup-image" alt="Красное Сормово">
+            <div class="popup-desc">Одно из ключевых поставщиков военно-морской техники для СССР.</div>
+            <img src="img/objects/red-sormovo/building_new_1942.jpg" class="popup-image" alt="Красное Сормово">
           </div>
           <a href="#object-1" class="popup-btn">Перейти к объекту</a>
         </div>
@@ -273,7 +273,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // 7. Двигатель революции
     L.marker([56.264862, 43.930833], { icon: createNumberedIcon(7, 'factory') })
       .addTo(map)
-      .bindPopup('<b>Двигатель революции</b><br>Выпускал авиацию');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title">Горьковский автомобильный завод</div>
+          <div class="popup-body">
+            <img src="img/objects/dvig_resol/work_in_stanok_3.jpg" class="popup-image" alt="ГАЗ">
+            <div class="popup-desc">Крупнейшее в стране производителем дизельных двигателей, выпуская 25% всей продукции дизельных заводов СССР.</div>
+          </div>
+          <a href="#object-7" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
 
     // 8. Нител
     L.marker([56.254167, 43.968724], { icon: createNumberedIcon(8, 'factory') })
