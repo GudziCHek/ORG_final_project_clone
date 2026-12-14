@@ -6,11 +6,14 @@ html, body {
   padding: 0;
   width: 100%;
   /* Это важно для плавного скролла */
-  scroll-behavior: smooth; 
+  scroll-behavior: smooth;
 }
 
 /* Палитра и типографика */
 :root {
+  --font-heading: 'Avenir Next LT Pro', 'Montserrat', Arial, sans-serif;
+  --gutter: clamp(16px, 3vw, 40px);
+  --section-space: clamp(32px, 4.5vh, 64px);
   --bg: #0d0d0d;
   --bg-soft: #161616;
   --text: #e8e2d5;
@@ -25,6 +28,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: 0;
 }
@@ -37,3 +41,7 @@ main {
 a { color: var(--accent); text-decoration: none; }
 
 h1, h2, h3 { line-height: 1.2; font-weight: normal; }
+
+@supports (height: 1svh) {
+  :root { --section-space: clamp(32px, 4.5svh, 64px); }
+}

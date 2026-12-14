@@ -1,317 +1,198 @@
-/* ===== БЛОК 5: ОБЪЕКТЫ ===== */
-
+/* Объекты на карте */
 .objects-section {
-  background-color: #0d0d0d;
+  background: var(--bg);
+  padding: clamp(10px, 1.4vw, 20px) var(--gutter);
+  scroll-margin-top: 12px;
 }
 
-/* Контейнер, в котором лежат карточки */
 .objects-container {
-  max-width: 1200px;
+  max-width: 1152px;
   margin: 0 auto;
-  padding: 40px 24px; /* Оставляем отступ только сверху и снизу для красоты */
 }
 
-/* Сама карточка */
 .object-card {
-  background-color: #161616;
-  border: 1px solid #2a2a2a;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s ease;
-  
-  /* СТРОГО ФИКСИРОВАННЫЙ ОТСТУП МЕЖДУ КАРТОЧКАМИ */
-  margin-bottom: 40px; 
+  --inset: clamp(14px, 2.5vw, 30px);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  transition: border-color 220ms;
 }
 
-/* Убираем отступ у последней карточки, чтобы не было пустоты в самом низу */
-.object-card:last-child {
-  margin-bottom: 0;
-}
-
-/* --- АНИМАЦИЯ ЗАГОЛОВКА --- */
-.object-card__header {
-  padding: 40px;
-  position: relative;
-  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
+.object-card.is-open { border-color: #79642b; }
 
 .object-card__title {
-  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
-  /* Уменьшили минимальный размер с 24px до 18px, 
-     чтобы длинные названия помещались на экранах ноутбуков */
-  font-size: clamp(18px, 2.5vw, 42px); 
-  color: #c9a227;
-  text-transform: uppercase;
-  letter-spacing: 2px;
   margin: 0;
-  
-  /* Разрешаем перенос строки, если текст совсем не влезает */
-  white-space: normal; 
-  text-align: center; 
+  font: normal clamp(1.125rem, 2.3vw, 2.25rem)/1.3 var(--font-heading);
+}
+
+.object-card__toggle {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: clamp(22px, 2.6vw, 40px) clamp(48px, 5vw, 76px);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  font: inherit;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  transition: background-color 200ms, color 200ms;
+}
+
+.object-card__toggle::after {
+  content: "";
+  position: absolute;
+  right: var(--inset);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 280ms ease;
+}
+
+.object-card__toggle[aria-expanded="true"]::after {
+  transform: translateY(-30%) rotate(225deg);
+}
+
+@media (hover: hover) {
+  .object-card__toggle:hover {
+    color: #e4be4d;
+    background: rgba(201, 162, 39, 0.055);
+  }
+}
+
+/* Панель и вкладки раскрываются вместе. Заголовок остаётся на месте.
+   При повторном нажатии CSS разворачивает текущий переход. */
+.object-card__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
   opacity: 0;
-  transform: translateX(100px);
-  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  visibility: hidden;
+  transition: grid-template-rows 360ms ease, opacity 220ms ease, visibility 0s 360ms;
 }
-.object-card__title {
-  opacity: 1 !important;
-  transform: translateX(0) !important;
-}
-/* Когда карточка в зоне видимости (класс is-visible добавляется через JS) */
-.object-card.is-visible .object-card__title {
+
+.object-card.is-open .object-card__content {
+  grid-template-rows: 1fr;
   opacity: 1;
-  transform: translateX(0);
+  visibility: visible;
+  transition-delay: 0s;
 }
 
-/* Когда карточка активна (открыта), заголовок уменьшается и уезжает в угол */
-.object-card.is-open .object-card__header {
-  padding: 20px 30px;
-  border-bottom: 1px solid #2a2a2a;
+.object-card__content-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
-.object-card.is-open .object-card__title {
-  font-size: clamp(20px, 2vw, 28px);
-  text-align: left;
-  transform: translateX(0);
-}
-
-/* --- ПАНЕЛЬ ВКЛАДОК (TOOLBAR) --- */
 .object-card__toolbar {
   display: flex;
-  gap: 10px;
-  padding: 0 30px;
-  background-color: #1a1a1a;
-  border-bottom: 1px solid #2a2a2a;
-  overflow-x: auto;
-  
-  /* Скрыта по умолчанию */
-  max-height: 0;
-  opacity: 0;
-  transition: all 0.4s ease;
-}
-
-.object-card.is-open .object-card__toolbar {
-  max-height: 100px;
-  opacity: 1;
-  padding: 15px 30px;
+  gap: 8px;
+  padding: 10px var(--inset);
+  background: #1a1a1a;
+  border-block: 1px solid var(--border);
 }
 
 .tab-btn {
   background: none;
-  border: 1px solid transparent;
-  color: #a8a196;
-  padding: 8px 16px;
-  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
-  font-size: 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #bfb6a4;
+  padding: 10px 14px;
+  min-height: 44px;
+  font: 0.875rem/1.35 var(--font-heading);
   cursor: pointer;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: all 0.3s;
-  white-space: nowrap;
+  letter-spacing: 0.055em;
+  transition: color 180ms, border-color 180ms;
 }
 
-.tab-btn:hover {
-  color: #ffffff;
-}
-
+.tab-btn:hover { color: #fff; }
 .tab-btn.active {
-  color: #c9a227;
-  border-bottom: 2px solid #c9a227;
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
-/* --- КОНТЕНТ ВКЛАДОК --- */
-.object-card__content {
-  display: grid;
-  grid-template-rows: 0fr; /* Высота 0, когда закрыто */
-  padding: 0 30px;
-  opacity: 0;
-  transition: grid-template-rows 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
+.object-card__body {
+  padding: var(--inset);
+  overflow: hidden;
 }
 
-/* Когда карточка открыта — плавно раскрываем */
-.object-card.is-open .object-card__content {
-  grid-template-rows: 1fr; /* Раскрывается до нужной высоты */
-  padding: 30px;
-  opacity: 1;
-}
-
-/* Обертка для контента (нужна для работы grid-анимации) */
-.object-card__content-inner {
-  overflow: hidden; 
-}
-
-/* Скрытие/показ самих вкладок */
-.tab-content {
-  display: none;
-  animation: fadeIn 0.4s ease;
-}
-
+.tab-content { display: none; }
 .tab-content.active {
   display: block;
+  animation: show-tab 230ms ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Стили текста */
-.object-card__content p {
-  font-family: 'Georgia', serif;
-  font-size: 17px;
-  color: #e8e2d5;
-  line-height: 1.8;
-  margin-bottom: 20px;
-}
-
-/* Стили цитат */
-blockquote {
-  margin-bottom: 25px;
-  padding-left: 20px;
-  border-left: 3px solid #c9a227;
-}
-
-blockquote p {
-  font-style: italic;
-  color: #ffffff !important;
-}
-
-blockquote cite {
-  display: block;
-  margin-top: 10px;
-  font-size: 14px;
-  color: #a8a196;
-  font-family: 'Avenir Next LT Pro', sans-serif;
-}
-
-/* Галерея внутри вкладки */
-.object-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.object-gallery__img {
-  height: 200px;
-  background-size: cover;
-  background-position: center;
-  border: 1px solid #2a2a2a;
-  filter: grayscale(100%);
-  transition: filter 0.3s;
-  cursor: pointer;
-}
-
-.object-gallery__img:hover {
-  filter: grayscale(0%);
-}
-/* ===== СЛАЙДЕР ВНУТРИ ВКЛАДКИ "ФОТОГРАФИИ" ===== */
-
-.obj-slider {
-  position: relative;
-  width: 100%;
-  max-width: 800px; /* Ограничиваем ширину, чтобы фото не было гигантским */
-  margin: 0 auto;
-}
-
-.obj-slide {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-}
-
-.obj-slide.active {
-  display: flex;
-  animation: objFadeIn 0.5s ease-in-out forwards;
-}
-
-@keyframes objFadeIn {
+@keyframes show-tab {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-/* Фиксированная рамка для фото */
-.obj-slide__img-wrapper {
-  width: 100%;
-  height: 50vh; /* Высота фото */
-  max-height: 400px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #0d0d0d;
-  border: 1px solid #2a2a2a;
-  overflow: hidden;
+.object-card__body p {
+  font: clamp(1rem, 1.3vw, 1.0625rem)/1.7 var(--font-main);
+  margin-bottom: 1em;
 }
 
-.obj-slide__img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* Фото вписывается целиком */
-  filter: grayscale(100%);
-  transition: filter 0.3s;
-}
+.object-card__body p:last-child,
+.object-card__body blockquote:last-child { margin-bottom: 0; }
+.object-card__body > .text-highlight { margin-bottom: var(--inset); }
+.text-accent { color: var(--accent); font-weight: bold; }
 
-.obj-slide__img:hover {
-  filter: grayscale(0%);
+.object-card blockquote {
+  margin-bottom: 25px;
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
 }
-
-/* Подпись под фото */
-.obj-slide__caption {
-  font-family: 'Georgia', serif;
-  font-size: 15px;
-  color: #a8a196;
-  margin-top: 15px;
-  text-align: center;
+.object-card blockquote p {
   font-style: italic;
-  min-height: 40px; /* Чтобы кнопки не прыгали */
+  color: #fff;
+}
+.object-card blockquote cite {
+  display: block;
+  margin-top: 10px;
+  font: 0.875rem/1.55 var(--font-heading);
+  color: #bfb6a4;
 }
 
-/* Кнопки управления */
-.obj-slider__controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  margin-top: 20px;
+/* Фотографии внутри карточек */
+.obj-slider {
+  max-width: 800px;
+  margin-inline: auto;
+  row-gap: 16px;
 }
 
-.obj-slider__btn {
-  background: none;
-  border: 1px solid #c9a227;
-  color: #c9a227;
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  transition: all 0.3s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
+.obj-slide__img-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, min(55vw, 50vh), 400px);
+  height: clamp(180px, min(55vw, 50svh), 400px);
+  background: var(--bg);
+  border: 1px solid var(--border);
 }
 
-.obj-slider__btn:hover {
-  background: #c9a227;
-  color: #0d0d0d;
-}
+.obj-slide__caption { font-size: 0.9375rem; }
 
-.obj-slider__dots {
-  display: flex;
-  gap: 10px;
-}
-
-.obj-dot {
-  width: 8px;
-  height: 8px;
-  background: #555;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.obj-dot.active {
-  background: #c9a227;
-}
-
-/* Класс для выделения текста желтым цветом */
-.text-accent {
-  color: #c9a227;
-  font-weight: bold;
+@media (max-width: 760px) {
+  .object-card__toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tab-btn {
+    font-size: 0.8125rem;
+    padding: 6px 2px;
+    letter-spacing: 0.02em;
+  }
+  .object-card__toggle {
+    text-align: left;
+    padding-inline: var(--inset) 46px;
+  }
+  .object-card__toggle::after { width: 9px; height: 9px; }
+  .obj-slider__controls { gap: 6px; }
+  .obj-dot::before { width: 7px; height: 7px; }
 }

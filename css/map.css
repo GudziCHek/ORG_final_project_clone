@@ -84,12 +84,12 @@
   top: -20px;          /* Сдвигаем чуть выше верхнего края капли */
   left: 50%;
   transform: translateX(-50%);
-  
+
   background-color: #161616; /* Темный фон */
   color: #c9a227;            /* Желтая цифра */
   border: 2px solid #c9a227; /* Желтая рамка */
   border-radius: 50%;
-  
+
   width: 22px;
   height: 22px;
   display: flex;
@@ -195,3 +195,10 @@
   background-color: #c9a227;
   color: #0d0d0d !important;
 }
+
+.map-section.map-unavailable {
+  min-height: auto;
+  padding-block: var(--section-space);
+}
+
+.map-unavailable .map-section__subtitle { margin-bottom: 0; }
