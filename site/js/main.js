@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .addTo(map)
       .bindPopup(`
         <div class="popup-layout">
-          <div class="popup-title"> Горьковский машино­строительный Завод № 92 имени И. В. Сталина</div>
+          <div class="popup-title">Горьковский машино­строительный Завод № 92 имени И. В. Сталина</div>
           <div class="popup-body">
             <div class="popup-desc">К началу войны являлся одним из ведущих артиллерийских предприятий СССР</div>
             <img src="img/objects/Gork_art_92/main_in_map.jpg" class="popup-image" alt="Красное Сормово">
@@ -249,7 +249,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Памятник Бойцам фронта и тыла
     L.marker([56.266855, 43.910019], { icon: createNumberedIcon(4, 'monument') })
       .addTo(map)
-      .bindPopup('<b>Бойцам фронта и тыла</b><br>');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title">Бойцам фронта и тыла</div>
+          <div class="popup-body">
+            <div class="popup-desc">У бывшей проходной завода «Электромаш» (ул. Федосеенко, 64, Сормовский район) стоят стела и макет реактивной установки «Катюша». Памятный знак посвящён фронтовикам и людям, которые трудились в тылу в 1941–1945 годах.</div>
+            <img src="img/objects/04-katyusha/photos/sboky.jpg" class="popup-image" alt="Красное Сормово">
+          </div>
+          <a href="#object-4" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
 
     // 5. Горьковский автомобильный завод (ГАЗ)
     L.marker([56.254737, 43.893113], { icon: createNumberedIcon(5, 'factory') })
@@ -268,7 +277,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6. Монумент боевой и трудовой славы автозаводцев
     L.marker([56.246616, 43.872356], { icon: createNumberedIcon(6, 'monument') })
       .addTo(map)
-      .bindPopup('<b>Монумент боевой и трудовой славы автозаводцев</b><br>');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title">Монумент боевой и трудовой славы автозаводцев</div>
+          <div class="popup-body">
+            <img src="img/objects/06-avtozavodtsy/photos/01-vid-sboku.jpg" class="popup-image" alt="ГАЗ">
+            <div class="popup-desc">Монумент открыли 9 мая 1980 года, в день 35-летия Победы. Проект разработал архитектор Юрий Воскресенский. Два соединённых знамени на насыпном холме символизируют боевой и трудовой подвиг автозаводцев.</div>
+          </div>
+          <a href="#object-6" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
 
     // 7. Двигатель революции
     L.marker([56.264862, 43.930833], { icon: createNumberedIcon(7, 'factory') })
@@ -301,12 +319,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // 9. Памятник Бойцам фронта и труженикам тыла
     L.marker([56.290209, 43.996507], { icon: createNumberedIcon(9, 'monument') })
       .addTo(map)
-      .bindPopup('<b>Бойцам фронта и труженикам тыла</b><br>');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title">Бойцам фронта и труженикам тыла</div>
+          <div class="popup-body">
+            <img src="img/objects/09-beketova-nartova/photos/01-obshchiy-vid.jpg" class="popup-image" alt="Мемориал">
+            <div class="popup-desc">Открыт 22 июня 2010 года. Мемориал в сквере Сталинградской битвы на Бекетова/Нартова.</div>
+          </div>
+          <a href="#object-9" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
 
-    // 10. Памятник Участникам войны и труженикам тыла
+     // 10. Памятник Участникам войны и труженикам тыла
     L.marker([56.327222, 44.005000], { icon: createNumberedIcon(10, 'monument') })
       .addTo(map)
-      .bindPopup('<b>Участникам войны и труженикам тыла</b><br>');
+      .bindPopup(`
+        <div class="popup-layout">
+          <div class="popup-title">Участникам войны и труженикам тыла</div>
+          <div class="popup-body">
+            <img src="img/objects/10-gorkovchane-frontu/photos/03-truzheniki-tyla.jpg" class="popup-image" alt="Мемориал">
+            <div class="popup-desc">Мемориал «Горьковчане — фронту» в Нижегородском кремле. Открыт 8 мая 1975 года.</div>
+          </div>
+          <a href="#object-10" class="popup-btn">Перейти к объекту</a>
+        </div>
+      `);
   }
 
   // ==========================================
