@@ -52,19 +52,6 @@
   transition: background-color 200ms, color 200ms;
 }
 
-.object-card__toggle::before {
-  content: attr(data-number);
-  position: absolute;
-  top: 50%;
-  left: var(--inset);
-  transform: translateY(-50%);
-  font: italic 1.125rem/1 var(--font-main);
-  color: var(--text-muted);
-  letter-spacing: 0.03em;
-}
-
-.object-card__toggle[aria-expanded="true"]::before { color: var(--gold-bright); }
-
 .object-card__toggle::after {
   content: "";
   position: absolute;
@@ -262,7 +249,6 @@
     text-align: left;
     padding-inline: var(--inset) 46px;
   }
-  .object-card__toggle::before { display: none; }
   .object-card__toggle::after { width: 9px; height: 9px; }
   .obj-slider__controls { gap: 6px; }
   .obj-dot::before { width: 7px; height: 7px; }

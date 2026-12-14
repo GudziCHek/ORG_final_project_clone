@@ -133,7 +133,7 @@ h3 { font-size: 20px; }
   .carousel__dot:not(.active):hover::before { background: var(--text-muted); }
 }
 
-button:focus-visible, a:focus-visible {
+button:not(.close-button):focus-visible, a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -214,6 +214,9 @@ button:focus-visible, a:focus-visible {
 }
 
 .close-button {
+  appearance: none;
+  outline: none;
+  box-shadow: none;
   position: absolute;
   top: 12px;
   right: 12px;
@@ -236,4 +239,11 @@ button:focus-visible, a:focus-visible {
     background: #2a2314;
     border-color: var(--gold-bright);
   }
+}
+
+/* Подсветка фокуса сохраняет единственную золотую рамку. */
+.close-button:focus-visible {
+  border-color: var(--gold-bright);
+  background-color: #493811;
+  color: #ffe392;
 }

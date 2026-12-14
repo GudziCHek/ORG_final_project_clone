@@ -208,7 +208,7 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
-.popup-number {
+.popup-kind {
   color: var(--accent);
   font: 0.75rem/1.5 var(--font-heading);
   text-transform: uppercase;
@@ -220,7 +220,7 @@
   color: var(--text);
   font: normal clamp(1.1rem, 1.55vw, 1.4rem)/1.22 var(--font-main);
   text-wrap: pretty;
-  padding-right: 12px;
+  padding-right: 28px;
   margin-bottom: 14px;
 }
 .popup-image {
@@ -241,8 +241,8 @@
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
+  text-align: center;
   padding: 10px 14px;
   min-height: 44px;
   font: 0.8125rem/1.25 var(--font-heading);
@@ -253,12 +253,9 @@
   color: var(--accent);
   transition: color 180ms, background-color 180ms;
 }
-.popup-btn span { font: 21px/1 Arial, sans-serif; }
 .map-preview .popup-close {
-  background: transparent;
-  border-color: transparent;
-  top: 3px;
-  right: 3px;
+  top: 6px;
+  right: 6px;
   width: 40px;
   height: 40px;
   font-size: 28px;
@@ -313,17 +310,17 @@
   }
   .map-preview.on-top { top: 10px; bottom: auto; }
   .map-preview:not([hidden]) { gap: 10px; }
-  .popup-number { margin-bottom: 7px; }
-  .popup-title { margin-bottom: 9px; font-size: 1.05rem; padding-right: 17px; }
+  .popup-kind { margin-bottom: 7px; }
+  .popup-title { margin-bottom: 9px; font-size: 1.05rem; padding-right: 32px; }
   .popup-desc { font-size: 0.875rem; line-height: 1.42; }
   .popup-image { max-width: 88px; margin-right: 10px; }
   .map-note { font-size: 11px; bottom: 22px; }
   .map-preview.is-compact { padding: 10px; gap: 7px; }
-  .is-compact .popup-number { display: none; }
+  .is-compact .popup-kind { display: none; }
   .is-compact .popup-title { padding-right: 32px; font-size: 1rem; margin-bottom: 6px; }
   .is-compact .popup-image { width: 26%; margin: 0 9px 3px 0; }
   .is-compact .popup-desc { line-height: 1.35; }
-  .is-compact .popup-close { top: 0; right: 0; width: 36px; height: 36px; }
+  .is-compact .popup-close { top: 4px; right: 4px; width: 36px; height: 36px; }
   .is-compact .popup-btn { min-height: 40px; padding-block: 7px; }
   .map-unavailable .map-preview { max-height: calc(100% - 40px); }
 }

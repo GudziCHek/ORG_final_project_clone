@@ -65,7 +65,6 @@ window.addEventListener('load', () => {
   for (const place of places) {
     place.hash = '#object-' + place.id;
     place.title = document.querySelector(place.hash + ' .object-card__toggle').textContent.trim();
-    place.number = String(place.id).padStart(2, '0');
   }
 
   let selected = null;
@@ -101,7 +100,7 @@ window.addEventListener('load', () => {
     selected = element;
     selected.setAttribute('aria-expanded', 'true');
     const type = place.type === 'factory' ? 'Завод' : 'Памятник';
-    preview.querySelector('.popup-number').textContent = `${place.number}  /  ${type}`;
+    preview.querySelector('.popup-kind').textContent = type;
     preview.querySelector('.popup-title').textContent = place.title;
     preview.querySelector('.popup-image').src = place.photo;
     preview.querySelector('.popup-desc').textContent = place.text;
@@ -136,7 +135,7 @@ window.addEventListener('load', () => {
     for (const place of places) {
       const row = document.createElement('button');
       row.type = 'button';
-      row.textContent = place.number + '   ' + place.title;
+      row.textContent = place.title;
       row.setAttribute('aria-expanded', 'false');
       row.setAttribute('aria-controls', preview.id);
       row.addEventListener('click', () => openPreview(place, row));
