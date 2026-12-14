@@ -1,204 +1,356 @@
-/* ===== БЛОК 4: КАРТА ===== */
-
+/* География обороны */
 .map-section {
-  background-color: #0d0d0d;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 0;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: min(100svh, 1160px);
+  padding: var(--section-space) var(--gutter);
+  background: var(--bg);
 }
 
 .map-section__container {
+  --map-height: clamp(390px, 63vh, 705px);
   width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 24px;
+  /* При крупном масштабе весь прямоугольник карты должен оставаться в пределах города. */
+  max-width: min(1252px, calc(2 * var(--map-height)));
+}
+
+@supports (height: 1svh) {
+  .map-section__container { --map-height: clamp(390px, 63svh, 705px); }
 }
 
 .map-section__title {
-  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
-  font-size: clamp(26px, 2.5vw, 36px);
-  color: #c9a227;
+  font: normal clamp(1.5rem, 2.6vw, 2.25rem)/1.2 var(--font-heading);
+  letter-spacing: 0.065em;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
   text-align: center;
+  margin-bottom: 10px;
+  color: var(--accent);
 }
 
 .map-section__subtitle {
-  font-family: 'Georgia', 'Times New Roman', serif;
-  font-size: clamp(16px, 1.2vw, 18px);
-  color: #a8a196;
-  margin-bottom: 40px;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0 auto clamp(16px, 2.6vh, 32px);
   text-align: center;
+  text-wrap: balance;
 }
 
-/* Стили для самой карты */
-#map {
-  width: 100%;
-  height: 65vh; /* Карта займет 65% высоты экрана */
-  border: 1px solid #2a2a2a;
-  border-radius: 4px;
-  /* Фильтр, чтобы карта выглядела в темных, исторических тонах */
-  z-index: 1;
-}
-/* Применяем фильтр ТОЛЬКО к подложке карты (картинкам тайлов) */
-.leaflet-tile-pane {
-  filter: grayscale(100%) invert(90%) contrast(100%) hue-rotate(180deg);
-}
-
-.leaflet-marker-pane img {
-  filter: none !important;
-  filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.8)) !important; /* Тень для объема */
-}
-.leaflet-control-attribution {
-  display: none !important;
-}
-/* --- Стили для маршрутных маркеров --- */
-
-.custom-route-marker {
-  background: none;
-  border: none;
-}
-
-/* Обертка для маркера, чтобы позиционировать цифру относительно капли */
-.marker-wrapper {
+.map-frame {
   position: relative;
-  width: 32px;
-  height: 48px;
+  background: var(--bg-soft);
+  border: 1px solid var(--gold-line);
+  box-shadow: 0 10px 32px #0005;
+  isolation: isolate;
 }
 
-/* Сама иконка (капля) */
-.marker-wrapper img {
-  width: 100%;
-  height: 100%;
-  filter: none !important;
-  display: block;
-}
-
-/* Плашка с цифрой (Медальон) */
-.marker-number {
-  position: absolute;
-  top: -20px;          /* Сдвигаем чуть выше верхнего края капли */
-  left: 50%;
-  transform: translateX(-50%);
-
-  background-color: #161616; /* Темный фон */
-  color: #c9a227;            /* Желтая цифра */
-  border: 2px solid #c9a227; /* Желтая рамка */
-  border-radius: 50%;
-
-  width: 22px;
-  height: 22px;
+.map-toolbar, .map-tools, .map-legend, .map-legend span, .map-tools button {
   display: flex;
   align-items: center;
+}
+
+.map-toolbar {
+  justify-content: space-between;
+  padding: 10px 14px 10px 22px;
+  gap: 8px;
+  border-bottom: 1px solid var(--gold-line);
+}
+.map-tools { gap: 6px; }
+.map-legend { gap: clamp(14px, 2.2vw, 36px); }
+.map-legend span { gap: 8px; line-height: 1.2; white-space: nowrap; }
+.map-legend img { width: 17px; }
+.map-tools button {
   justify-content: center;
-  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
-  font-weight: bold;
-  font-size: 12px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.8); /* Тень для объема */
-  z-index: 10;
-}
-/* --- Стилизация всплывающего окна (попапа) Leaflet --- */
-.leaflet-popup-content-wrapper {
-  background-color: #161616;
-  color: #e8e2d5;
-  border: 1px solid #c9a227;
-  border-radius: 4px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.8);
-  padding: 0; /* Убираем стандартные отступы, зададим свои */
-}
-
-.leaflet-popup-tip {
-  background-color: #161616;
-  border-top: 1px solid #c9a227;
-  border-left: 1px solid #c9a227;
-}
-
-.leaflet-popup-close-button {
-  color: #c9a227 !important;
-  padding: 8px 8px 0 0 !important;
-}
-
-/* Обязательно задаем ширину для контента попапа, чтобы он не сжимался */
-.leaflet-popup-content {
-  margin: 15px;
-  width: 340px !important; /* Чуть шире, чтобы поместилось фото и текст */
-}
-
-/* Внутренняя разметка попапа */
-.popup-layout {
-  font-family: 'Georgia', serif;
-}
-
-.popup-title {
-  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
-  font-size: 14px; /* Уменьшили размер, чтобы влезало компактнее */
-  color: #c9a227;
-  margin-bottom: 10px;
-  line-height: 1.3;
-  text-transform: uppercase; /* Оставляем заглавные, но за счет размера они не так сильно бросаются в глаза */
-  letter-spacing: 0.5px; /* Уменьшили расстояние между буквами */
-}
-
-/* Блок с фото и текстом */
-.popup-body {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 15px;
-  align-items: flex-start; /* Выравниваем по верхнему краю */
-  align-items: center; /* <--- ВЫРАВНИВАНИЕ ПО ВЕРТИКАЛИ (фото и текст по центру) */
-
-}
-
-/* Фото СЛЕВА */
-.popup-image {
-  width: 110px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 4px;
-  border: 1px solid #2a2a2a;
-  flex-shrink: 0; /* Запрещаем картинке сжиматься */
-}
-
-/* Текст СПРАВА */
-.popup-desc {
-  flex: 1;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #c9a227 !important;       /* Желтый цвет */
-  text-align: center !important; /* <--- ВЫРАВНИВАНИЕ ПО ГОРИЗОНТАЛИ */
-
-}
-
-/* Кнопка внизу */
-.popup-btn {
-  display: block;
-  width: 100%;
-  text-align: center;
-  background-color: transparent;
-  color: #c9a227 !important;
-  border: 1px solid #c9a227;
-  padding: 8px 0;
-  text-decoration: none !important;
-  font-family: 'Avenir Next LT Pro', 'Montserrat', sans-serif;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: all 0.3s;
+  background: var(--bg);
+  color: var(--accent);
+  border: 1px solid var(--gold-line);
+  min-width: 42px;
+  height: 42px;
+  font: 1.625rem/1 Arial, sans-serif;
   cursor: pointer;
+  transition: color 180ms, background-color 180ms, border-color 180ms;
+  touch-action: manipulation;
+}
+.map-tools .map-reset {
+  gap: 10px;
+  margin-right: 8px;
+  padding-inline: 16px;
+  font: 0.8125rem/1.2 var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.map-tools button:disabled {
+  color: #777166;
+  border-color: #413b2b;
+  cursor: default;
 }
 
-.popup-btn:hover {
-  background-color: #c9a227;
-  color: #0d0d0d !important;
+.map-stage { position: relative; }
+#map {
+  width: 100%;
+  height: var(--map-height);
+  position: relative;
+  z-index: 0;
+  background-color: #20201e;
+  background-image: linear-gradient(#c9a2270e 1px, transparent 1px),
+                    linear-gradient(90deg, #c9a2270e 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: center;
+  scroll-margin-top: 85px;
+  overflow-wrap: normal;
 }
 
-.map-section.map-unavailable {
-  min-height: auto;
-  padding-block: var(--section-space);
+/* Тонировка затрагивает только подложку. */
+#map .leaflet-tile-pane {
+  filter: grayscale(1) invert(0.94) sepia(0.18) contrast(0.95);
 }
 
-.map-unavailable .map-section__subtitle { margin-bottom: 0; }
+#map .leaflet-control-attribution {
+  padding: 2px 6px;
+  background: #10100edb;
+  color: var(--text-muted);
+  font: 11px/1.4 Arial, sans-serif;
+}
+#map .leaflet-control-attribution a { color: var(--text); }
+
+.map-note {
+  position: absolute;
+  bottom: 4px;
+  left: 8px;
+  font: 0.75rem/1.4 var(--font-heading);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+#map .custom-route-marker { background: transparent; border: 0; }
+.marker-wrapper {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  filter: drop-shadow(0 2px 3px #000e);
+  transform-origin: bottom;
+  transition: filter 180ms, transform 180ms;
+}
+
+#map .marker-wrapper img {
+  display: block;
+  width: 30px;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+.marker-number {
+  position: relative;
+  z-index: 1;
+  background: #12120f;
+  border: 1px solid var(--accent);
+  min-width: 23px;
+  height: 22px;
+  border-radius: 12px;
+  text-align: center;
+  font: bold 13px/20px Arial, sans-serif;
+  margin-bottom: -4px;
+}
+
+#map.compact-pins .marker-wrapper img { width: 25px; }
+#map.compact-pins .marker-number { min-width: 21px; height: 19px; line-height: 17px; font-size: 12px; }
+
+#map .custom-route-marker[aria-expanded="true"] { z-index: 2000 !important; }
+.custom-route-marker[aria-expanded="true"] .marker-number {
+  color: var(--bg);
+  background: var(--gold-bright);
+  border-color: #ffebac;
+}
+.custom-route-marker[aria-expanded="true"] .marker-wrapper {
+  filter: drop-shadow(0 0 5px #ffd867b0) brightness(1.13);
+  transform: scale(1.08);
+}
+#map .custom-route-marker:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+/* Закреплённое описание не меняет ни масштаб, ни положение карты. */
+.map-preview {
+  --inset: clamp(12px, 1.4vw, 20px);
+  position: absolute;
+  right: 16px;
+  bottom: 25px;
+  width: min(370px, calc(50% - 34px));
+  max-height: calc(100% - 40px);
+  border: 1px solid var(--accent);
+  padding: var(--inset);
+  color: var(--text);
+  background: linear-gradient(145deg, #211f1a, #11110f 76%);
+  box-shadow: 0 8px 26px #0009;
+  z-index: 2;
+}
+
+.map-preview:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: preview-in 200ms ease-out;
+}
+
+@keyframes preview-in { from { opacity: 0; transform: translateY(5px); } }
+.map-preview.on-left { left: 16px; right: auto; }
+.map-preview.on-top { top: 16px; bottom: auto; }
+.preview-content {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.popup-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.popup-number {
+  color: var(--accent);
+  font: 0.75rem/1.5 var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  margin-bottom: 10px;
+  padding-right: 36px;
+}
+.popup-title {
+  color: var(--text);
+  font: normal clamp(1.1rem, 1.55vw, 1.4rem)/1.22 var(--font-main);
+  text-wrap: pretty;
+  padding-right: 12px;
+  margin-bottom: 14px;
+}
+.popup-image {
+  float: left;
+  object-fit: cover;
+  width: 34%;
+  aspect-ratio: 1;
+  margin: 2px 14px 6px 0;
+  filter: grayscale(1) sepia(0.18);
+  border: 1px solid var(--gold-line);
+}
+.popup-desc {
+  color: #d3ccbd;
+  font-size: 0.9375rem;
+  line-height: 1.52;
+}
+.popup-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  font: 0.8125rem/1.25 var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  transition: color 180ms, background-color 180ms;
+}
+.popup-btn span { font: 21px/1 Arial, sans-serif; }
+.map-preview .popup-close {
+  background: transparent;
+  border-color: transparent;
+  top: 3px;
+  right: 3px;
+  width: 40px;
+  height: 40px;
+  font-size: 28px;
+}
+@media (hover: hover) {
+  .map-tools button:enabled:hover,
+  .popup-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .custom-route-marker[aria-expanded="false"]:hover .marker-wrapper {
+    transform: scale(1.07);
+    filter: brightness(1.22) drop-shadow(0 2px 3px black);
+  }
+}
+
+/* Список заменяет подложку, если скрипт Leaflet недоступен. */
+.map-unavailable { min-height: auto; }
+.map-unavailable .map-toolbar { display: none; }
+.map-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: clamp(390px, 58svh, 560px);
+  overflow-y: auto;
+}
+.map-index button {
+  cursor: pointer;
+  padding: 14px;
+  font: 1rem/1.4 var(--font-main);
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.map-index button:is(:hover, [aria-expanded="true"]) { color: var(--accent); background: #221e15; }
+.map-index button:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 760px) {
+  .map-section { min-height: auto; }
+  .map-section__container { --map-height: clamp(390px, min(61svh, 133vw), 550px); }
+  .map-toolbar { padding: 8px 10px; }
+  .map-legend { gap: 14px; }
+  .map-legend span { gap: 5px; font-size: 0.9375rem; }
+  .map-legend img { width: 15px; }
+  .map-index { grid-template-columns: minmax(0, 1fr); }
+  .map-preview, .map-preview.on-left {
+    inset: auto auto 24px 50%;
+    translate: -50% 0;
+    width: min(350px, calc(100% - 20px));
+    max-height: min(max(178px, var(--room, 72%)), calc(100% - 42px));
+  }
+  .map-preview.on-top { top: 10px; bottom: auto; }
+  .map-preview:not([hidden]) { gap: 10px; }
+  .popup-number { margin-bottom: 7px; }
+  .popup-title { margin-bottom: 9px; font-size: 1.05rem; padding-right: 17px; }
+  .popup-desc { font-size: 0.875rem; line-height: 1.42; }
+  .popup-image { max-width: 88px; margin-right: 10px; }
+  .map-note { font-size: 11px; bottom: 22px; }
+  .map-preview.is-compact { padding: 10px; gap: 7px; }
+  .is-compact .popup-number { display: none; }
+  .is-compact .popup-title { padding-right: 32px; font-size: 1rem; margin-bottom: 6px; }
+  .is-compact .popup-image { width: 26%; margin: 0 9px 3px 0; }
+  .is-compact .popup-desc { line-height: 1.35; }
+  .is-compact .popup-close { top: 0; right: 0; width: 36px; height: 36px; }
+  .is-compact .popup-btn { min-height: 40px; padding-block: 7px; }
+  .map-unavailable .map-preview { max-height: calc(100% - 40px); }
+}
+
+@media (max-width: 540px) {
+  .map-tools .map-reset { padding: 0; margin-right: 0; }
+  .map-reset span { display: none; }
+  .map-tools button { min-width: 40px; height: 42px; }
+  .map-tools { gap: 4px; }
+}
+
+@media (max-width: 370px) {
+  .map-toolbar { padding: 7px 6px; }
+  .map-legend span { font-size: 0.8125rem; gap: 3px; flex-direction: column; }
+  .map-legend { gap: 7px; }
+  .map-legend img { width: 13px; }
+}
+
+@media (max-width: 316px) {
+  .map-toolbar { flex-direction: column; }
+}
+
+.map-basic .map-frame { max-width: 756px; margin-inline: auto; }
+.map-basic #map { max-height: 600px; }
+
+@media (max-height: 480px) {
+  .map-section__container { --map-height: clamp(358px, calc(100svh - 56px), 390px); }
+  #map { scroll-margin-top: 0; }
+  .map-toolbar { padding-block: 5px; }
+}

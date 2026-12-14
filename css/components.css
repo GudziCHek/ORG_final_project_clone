@@ -77,7 +77,8 @@ h3 { font-size: 20px; }
   gap: clamp(8px, 1.4vw, 20px);
 }
 
-.carousel__controls button {
+.carousel__controls button,
+.lightbox__bar button {
   display: grid;
   place-items: center;
   height: 44px;
@@ -89,7 +90,7 @@ h3 { font-size: 20px; }
   touch-action: manipulation;
 }
 
-.carousel__controls :is(.carousel__prev, .carousel__next) {
+:is(.carousel__controls, .lightbox__bar) :is(.carousel__prev, .carousel__next) {
   flex: 0 0 44px;
   color: var(--accent);
   border: 1px solid currentColor;
@@ -124,7 +125,7 @@ h3 { font-size: 20px; }
 }
 
 @media (hover: hover) {
-  .carousel__controls :is(.carousel__prev, .carousel__next):hover {
+  :is(.carousel__controls, .lightbox__bar) :is(.carousel__prev, .carousel__next):hover {
     color: var(--bg);
     border-color: var(--accent);
     background-color: var(--accent);
@@ -132,7 +133,7 @@ h3 { font-size: 20px; }
   .carousel__dot:not(.active):hover::before { background: var(--text-muted); }
 }
 
-button:focus-visible {
+button:focus-visible, a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -151,4 +152,88 @@ button:focus-visible {
 @media (hover: hover) {
   .b-slide__img:hover,
   .obj-slide__img:hover { filter: grayscale(0); }
+}
+/* Разделители основных глав */
+.about-gorky, .map-section, #object-1 { position: relative; }
+:is(.about-gorky, .barbarossa, .map-section, #object-1)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: min(440px, 72%);
+  height: 12px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(to right, transparent, var(--gold-line)) left center / calc(50% - 14px) 1px,
+    linear-gradient(to left, transparent, var(--gold-line)) right center / calc(50% - 14px) 1px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+:is(.about-gorky, .barbarossa, .map-section, #object-1)::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.photo-trigger {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  display: block;
+  background: transparent;
+  cursor: zoom-in;
+  border: 0;
+}
+.photo-trigger::after, .lightbox__picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #c9a2276b;
+  background:
+    linear-gradient(var(--gold-bright), var(--gold-bright)) left top,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) left top,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) right bottom,
+    linear-gradient(var(--gold-bright), var(--gold-bright)) right bottom;
+  background-size: 15px 1px, 1px 15px, 15px 1px, 1px 15px;
+  background-repeat: no-repeat;
+  opacity: 0.78;
+  transition: opacity 180ms, border-color 180ms;
+  pointer-events: none;
+}
+.photo-trigger:focus-visible::after,
+.lightbox__picture::after {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font: normal 34px/1 Arial, sans-serif;
+  background: rgba(13, 13, 13, 0.9);
+  border: 1px solid var(--accent);
+  color: var(--gold-bright);
+  cursor: pointer;
+  transition: color 160ms, background-color 160ms, border-color 160ms;
+}
+@media (hover: hover) {
+  .photo-trigger:hover::after { opacity: 1; border-color: var(--accent); }
+  .close-button:hover, .map-preview .popup-close:hover {
+    color: #ffdd78;
+    background: #2a2314;
+    border-color: var(--gold-bright);
+  }
 }

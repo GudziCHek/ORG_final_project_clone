@@ -56,12 +56,10 @@
 .gallery-bottom { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .slide__image {
-  border: 1px solid var(--border);
   background: var(--bg-soft);
   height: clamp(100px, min(30vw, 21vh), 250px);
   height: clamp(100px, min(30vw, 21svh), 250px);
   overflow: hidden;
-  cursor: zoom-in;
 }
 
 .slide__image img {
@@ -98,34 +96,68 @@
   .slide__text { font-size: 1rem; }
 }
 
-/* Полноразмерное изображение, доступное с клавиатуры и с телефона */
+/* Диалог с полным снимком. Кнопки остаются на месте при смене формата фото. */
 .lightbox {
   margin: auto;
   padding: 0;
   border: 0;
-  max-width: 94vw;
-  max-height: 90vh;
-  background: var(--bg);
+  width: min(94vw, 1280px);
+  height: min(94vh, 1080px);
+  height: min(94svh, 1080px);
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
 }
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  gap: clamp(10px, 2vh, 20px);
+}
+.lightbox::backdrop { background: rgba(7, 7, 6, 0.955); }
 
-.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
+.lightbox__picture {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 100%;
+  max-width: 100%;
+  background: var(--bg);
+  box-shadow: 0 15px 42px #000b;
+}
 
 .lightbox__img {
   display: block;
-  max-width: 94vw;
-  max-height: 90vh;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 1280px);
+  max-height: calc(min(94vh, 1080px) - 66px);
+  --max-photo-height: calc(min(94svh, 1080px) - 66px);
+  max-height: var(--max-photo-height);
+  width: min(94vw, 1280px, calc(var(--max-photo-height) * var(--photo-ratio, 1)));
   object-fit: contain;
 }
 
-.lightbox__close {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--text);
-  color: white;
-  background: rgba(0, 0, 0, 0.75);
-  font: 32px/1 var(--font-heading);
-  cursor: pointer;
+.lightbox__bar {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__count {
+  color: var(--text);
+  min-width: 64px;
+  text-align: center;
+  font: 1.0625rem/1.2 var(--font-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 540px) {
+  .lightbox__close { top: 6px; right: 6px; }
 }

@@ -2,22 +2,9 @@
 @media (max-width: 760px) {
   .hero__quote-text br { display: none; }
   .hero__quote-text { text-wrap: balance; }
-  .map-section { min-height: auto; padding-block: var(--section-space); }
-  .map-section__container { padding-inline: var(--gutter); }
-  .map-section__subtitle { margin-bottom: 22px; }
-  #map { height: clamp(360px, 65svh, 560px); }
-  .leaflet-popup-content {
-    width: min(340px, calc(100vw - 90px)) !important;
-    max-height: 255px;
-    overflow-y: auto;
-  }
-  .popup-body { gap: 8px; }
-  .popup-image { height: 74px; width: 74px; }
 }
 
 @media (max-width: 480px) {
-  .popup-body { flex-direction: column; align-items: center; }
-  .popup-desc { font-size: 12px; line-height: 1.4; }
   .barbarossa__text { font-size: 1rem; }
 }
 
@@ -26,6 +13,9 @@
   .hero__bg,
   .carousel *,
   .carousel *::before,
+  .carousel *::after,
+  .lightbox *,
+  .map-section *,
   .object-card,
   .object-card *,
   .object-card *::after {
