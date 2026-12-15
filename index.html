@@ -6,8 +6,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Нижний Новгород в годы Великой Отечественной войны</title>
 
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -229,7 +229,7 @@
           </div>
           <div class="map-stage">
             <div id="map" role="region" aria-label="Интерактивная карта Нижнего Новгорода"></div>
-            <span class="map-note" hidden>Подложка карты недоступна</span>
+            <span class="map-note" role="status" hidden>Доступна обзорная схема</span>
 
             <!-- Панель внутри рамки доступна даже у крайней метки. -->
             <aside class="map-preview" id="map-preview" aria-labelledby="preview-title" hidden>
@@ -1482,7 +1482,7 @@
   </dialog>
 
   <script src="js/main.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/map.js"></script>
-  <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </body>
 </html>

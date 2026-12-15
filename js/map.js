@@ -1,5 +1,5 @@
 // Карта загружается независимо от карточек и галерей.
-window.addEventListener('load', () => {
+document.addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('.map-section');
   const container = document.getElementById('map');
   const preview = document.getElementById('map-preview');
@@ -87,7 +87,7 @@ window.addEventListener('load', () => {
     const below = rect.bottom - pin.bottom - 30;
     const room = Math.max(above, below);
     preview.classList.toggle('on-top', above > below);
-    preview.classList.toggle('is-compact', room < 270);
+    preview.classList.toggle('is-compact', room < 300);
     preview.style.setProperty('--room', Math.floor(room) + 'px');
   }
 
@@ -123,7 +123,7 @@ window.addEventListener('load', () => {
     }
   });
 
-  // При недоступном CDN остаются те же описания и ссылки на полные карточки.
+  // Если файл библиотеки отсутствует, остаются те же описания и ссылки на полные карточки.
   if (!window.L) {
     section.classList.add('map-unavailable');
     section.querySelector('.map-section__subtitle').textContent =
@@ -148,13 +148,17 @@ window.addEventListener('load', () => {
   const city = L.latLngBounds([56.18, 43.67], [56.42, 44.20]);
   const points = L.latLngBounds(places.map(place => place.coords));
   const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // При открытии HTML с диска у запросов нет веб-адреса источника.
+  const webOrigin = ['http:', 'https:'].includes(location.protocol);
+  const localLimit = 14;
+  const detailLimit = 18;
   // Без 3D-преобразований Leaflet поддерживает только целые уровни масштаба.
   if (!L.Browser.any3d) section.classList.add('map-basic');
   const map = L.map(container, {
     maxBounds: city,
     maxBoundsViscosity: 1,
     minZoom: 11,
-    maxZoom: 18,
+    maxZoom: webOrigin && navigator.onLine ? detailLimit : localLimit,
     zoomSnap: 0.125,
     zoomControl: false,
     bounceAtZoomLimits: false,
@@ -245,17 +249,73 @@ window.addEventListener('load', () => {
     window.addEventListener('resize', resizeMap);
   }
 
-  map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
-  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
+  // Обзор города находится в проекте. Границы растра заданы в проекции карты.
+  const overviewPane = map.createPane('overview');
+  overviewPane.style.zIndex = '150';
+  overviewPane.style.pointerEvents = 'none';
+  L.imageOverlay('img/nn-overview.webp', [[56.175, 43.665], [56.425, 44.205]], {
+    pane: 'overview',
+    alt: 'Обзорная карта Нижнего Новгорода'
+  }).addTo(map);
+
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution(
+    '<a href="https://openmaptiles.org/">© OpenMapTiles</a> · Data from ' +
+    '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  );
+
+  // Подписи отдельным слоем сохраняют читаемый размер при изменении масштаба.
+  const labels = [
+    ['Нижний Новгород', 56.315, 43.971, 'city'],
+    ['Бор', 56.35983, 44.05427, 'town'],
+    ['Волга', 56.3498, 43.950, 'volga'],
+    ['Ока', 56.2899, 43.963, 'oka'],
+    ['Дубравный', 56.39066, 43.74211, 'town'],
+    ['Горбатовка', 56.25996, 43.74408, 'town'],
+    ['Афонино', 56.26774, 44.09118, 'town'],
+    ['Новинки', 56.20293, 43.87748, 'town'],
+    ['Ждановский', 56.20689, 44.10268, 'town']
+  ];
+  for (const [text, lat, lng, style] of labels) {
+    L.tooltip({
+      pane: 'overview', direction: 'center', permanent: true, opacity: 1,
+      className: 'overview-label label-' + style
+    }).setLatLng([lat, lng]).setContent(`<span>${text}</span>`).addTo(map);
+  }
+
+  // Улицы загружаются только при приближении на опубликованном сайте.
+  // Если сеть недоступна, метки и обзорный слой остаются на месте.
+  const note = section.querySelector('.map-note');
+  const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    minZoom: 13,
+    maxZoom: detailLimit,
     noWrap: true,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     referrerPolicy: 'strict-origin-when-cross-origin'
   });
-  const note = section.querySelector('.map-note');
-  tiles.on('tileload', () => { note.hidden = true; });
-  tiles.on('load', () => { note.hidden = !!container.querySelector('.leaflet-tile-loaded'); });
-  tiles.addTo(map);
+
+  function updateStatus() {
+    note.hidden = map.hasLayer(streets) || map.getZoom() < 12.5;
+    syncControls();
+  }
+
+  function useLocalMap() {
+    streets.remove();
+    map.setMaxZoom(localLimit);
+    updateStatus();
+  }
+
+  function enableStreets() {
+    if (!webOrigin || !navigator.onLine) return;
+    map.setMaxZoom(detailLimit);
+    streets.addTo(map);
+    updateStatus();
+  }
+
+  streets.on('tileerror', useLocalMap);
+  map.on('zoomend', updateStatus);
+  window.addEventListener('offline', useLocalMap);
+  window.addEventListener('online', enableStreets);
+  enableStreets();
 
   for (const place of places) {
     const icon = L.divIcon({

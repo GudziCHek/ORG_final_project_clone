@@ -101,7 +101,36 @@
   overflow-wrap: normal;
 }
 
-/* Тонировка затрагивает только подложку. */
+/* Схема под подложкой улиц сохраняет свои цвета и географические координаты. */
+#map .overview-label {
+  z-index: 2;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  color: #d3cbba;
+  font: 13px/1.2 var(--font-main);
+  text-shadow: 0 1px 3px #111, 1px 0 3px #111, -1px 0 3px #111, 0 -1px 3px #111;
+}
+#map .overview-label::before { display: none; }
+#map .label-city {
+  color: #fbf1db;
+  font-size: 17px;
+  font-weight: bold;
+}
+#map .label-volga, #map .label-oka {
+  color: #c3d6e0;
+  font-style: italic;
+  letter-spacing: 0.095em;
+  font-size: 15px;
+}
+#map .overview-label span { display: block; }
+#map .label-volga span { transform: rotate(17deg); }
+#map .label-oka span { transform: rotate(-86deg); }
+#map.compact-pins .label-city { font-size: 14px; }
+#map.compact-pins .label-oka { font-size: 12px; }
+
+/* Тонировка затрагивает только внешнюю подложку. */
 #map .leaflet-tile-pane {
   filter: grayscale(1) invert(0.94) sepia(0.18) contrast(0.95);
 }
@@ -119,7 +148,9 @@
   bottom: 4px;
   left: 8px;
   font: 0.75rem/1.4 var(--font-heading);
-  color: var(--text-muted);
+  color: var(--text);
+  background: #10100edb;
+  padding: 2px 6px;
   pointer-events: none;
 }
 
