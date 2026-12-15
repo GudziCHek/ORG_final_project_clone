@@ -204,4 +204,29 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+  // ==========================================
+  // 8. ПЕРЕКЛЮЧЕНИЕ ГРАФИКОВ (СТАТИСТИКА)
+  // ==========================================
+  const statsTabs = document.querySelectorAll('.stats-tab');
+  const statsPanels = document.querySelectorAll('.stats-panel');
+
+  if (statsTabs.length > 0) {
+    statsTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Убираем активный класс у всех табов и панелей
+        statsTabs.forEach(t => t.classList.remove('active'));
+        statsPanels.forEach(p => p.classList.remove('active'));
+
+        // Активируем нажатый таб
+        tab.classList.add('active');
+
+        // Показываем нужную панель
+        const targetId = 'stats-' + tab.getAttribute('data-stats');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      });
+    });
+  }
 });
